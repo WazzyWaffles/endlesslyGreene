@@ -3,6 +3,12 @@
 import { useState } from "react";
 import styles from "../home.module.css";
 
+/**
+ * Local UI-only form. There is no real submission backend yet.
+ * When a real submit succeeds, call `trackInquirySuccess()` from
+ * `lib/tracking` with non-PII metadata only (never name/email/message).
+ * Do not treat contact clicks as leads.
+ */
 export function Inquiry() {
   const [sent, setSent] = useState(false);
 

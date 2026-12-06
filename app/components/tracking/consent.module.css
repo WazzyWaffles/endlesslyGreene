@@ -1,0 +1,202 @@
+.banner {
+  position: fixed;
+  z-index: 40;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(198, 239, 122, 0.22);
+  border-radius: 14px;
+  background: rgba(7, 17, 13, 0.94);
+  color: #e7e2d6;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.bannerTitle {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #f4f1ea;
+}
+
+.bannerText {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #c5c0b4;
+}
+
+.bannerText a {
+  color: #c6ef7a;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.primaryBtn,
+.rejectBtn,
+.secondaryBtn,
+.ghostBtn {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 0.55rem 1.05rem;
+  min-width: 7.5rem;
+}
+
+.primaryBtn {
+  border: 0;
+  background: #87d21a;
+  color: #08110c;
+}
+
+.primaryBtn:hover {
+  background: #aef022;
+}
+
+/* Equal weight to Accept — same size, high-contrast outline. */
+.rejectBtn {
+  border: 1px solid rgba(244, 241, 234, 0.55);
+  background: transparent;
+  color: #f4f1ea;
+}
+
+.rejectBtn:hover {
+  border-color: #c6ef7a;
+  color: #fff;
+}
+
+.secondaryBtn {
+  border: 1px solid rgba(244, 241, 234, 0.28);
+  background: transparent;
+  color: #f4f1ea;
+  min-width: 0;
+}
+
+.secondaryBtn:hover {
+  border-color: #c6ef7a;
+}
+
+.ghostBtn {
+  border: 0;
+  background: transparent;
+  color: #c5c0b4;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding-inline: 0.4rem;
+  min-width: 0;
+}
+
+.dialogBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: end center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.dialog {
+  width: min(28rem, 100%);
+  margin-bottom: 0.5rem;
+  padding: 1.15rem 1.2rem 1.25rem;
+  border: 1px solid rgba(198, 239, 122, 0.22);
+  border-radius: 14px;
+  background: #0c1812;
+  color: #e7e2d6;
+}
+
+.dialog h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  color: #f4f1ea;
+}
+
+.dialog p {
+  margin: 0 0 0.9rem;
+  font-size: 0.82rem;
+  color: #c5c0b4;
+  line-height: 1.45;
+}
+
+.toggles {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.toggleRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid rgba(244, 241, 234, 0.12);
+  border-radius: 12px;
+}
+
+.toggleRow strong {
+  display: block;
+  font-size: 0.85rem;
+  color: #f4f1ea;
+}
+
+.toggleRow span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  color: #8ea094;
+  line-height: 1.4;
+}
+
+.toggleRow input {
+  margin-top: 0.2rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: #87d21a;
+}
+
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.footerLinks a,
+.footerLinks button {
+  color: #8ea094;
+  font: inherit;
+  font-size: 0.82rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.footerLinks a:hover,
+.footerLinks button:hover {
+  color: #c6ef7a;
+}
+
+@media (max-width: 860px) {
+  .banner {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+}

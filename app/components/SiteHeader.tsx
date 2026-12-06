@@ -1,5 +1,6 @@
 "use client";
 
+import { trackContactClick } from "../../lib/tracking";
 import styles from "../home.module.css";
 
 const links = [
@@ -7,7 +8,7 @@ const links = [
   ["Services", "#services"],
   ["About", "#about"],
   ["Contact", "#contact"],
-];
+] as const;
 
 /**
  * Plain anchors avoid Motion hydration mismatches on the header.
@@ -27,12 +28,26 @@ export function SiteHeader() {
       </a>
       <nav aria-label="Primary">
         {links.map(([label, href]) => (
-          <a key={href} href={href}>
+          <a
+            key={href}
+            href={href}
+            onClick={() => {
+              if (href === "#contact") {
+                trackContactClick({ contact_location: "header_nav" });
+              }
+            }}
+          >
             {label}
           </a>
         ))}
       </nav>
-      <a className={styles.navButton} href="#contact">
+      <a
+        className={styles.navButton}
+        href="#contact"
+        onClick={() => {
+          trackContactClick({ contact_location: "header_button" });
+        }}
+      >
         Contact
       </a>
     </header>

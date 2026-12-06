@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Familjen_Grotesk } from "next/font/google";
 import { JsonLd } from "./components/JsonLd";
+import { TrackingRoot } from "./components/tracking/TrackingRoot";
 import {
   isProductionIndexingEnabled,
   SITE_DESCRIPTION,
@@ -103,8 +104,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             }
           `}</style>
         </noscript>
-        <JsonLd />
-        {children}
+        <TrackingRoot>
+          <JsonLd />
+          {children}
+        </TrackingRoot>
       </body>
     </html>
   );

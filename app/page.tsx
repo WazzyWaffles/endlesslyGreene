@@ -4,6 +4,7 @@ import { Chips, Reveal } from "./components/Reveal";
 import { Hero } from "./components/Hero";
 import { Inquiry } from "./components/Inquiry";
 import { SiteHeader } from "./components/SiteHeader";
+import { FooterLegal } from "./components/tracking/FooterLegal";
 import { Work } from "./components/Work";
 import styles from "./home.module.css";
 
@@ -79,6 +80,7 @@ export default function HomePage() {
       <footer className={styles.footer}>
         <span>EndlesslyGreene</span>
         <span>Web design for contractors and home-service businesses.</span>
+        <FooterLegal />
       </footer>
     </div>
   );
