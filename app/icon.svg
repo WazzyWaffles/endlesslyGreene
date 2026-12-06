@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="EndlesslyGreene">
+  <g fill="none" stroke="#b8f000" stroke-width="3.1" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M22.5 7 V16 H11.5"/>
+    <path d="M9.5 25 V16 H20.5"/>
+  </g>
+  <g fill="#b8f000">
+    <path d="M11.5 16 L16 11.8 V20.2 Z"/>
+    <path d="M20.5 16 L25 11.8 V20.2 Z"/>
+  </g>
+</svg>

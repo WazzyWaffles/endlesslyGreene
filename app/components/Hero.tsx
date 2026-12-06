@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
+import { trackPortfolioCtaClick } from "../../lib/tracking";
 import styles from "../home.module.css";
 import { useMotionPreference } from "./useMotionPreference";
 import { useProximityTilt } from "./useProximityTilt";
@@ -135,6 +136,11 @@ export function Hero({
             ease: easeOut,
           };
 
+    /**
+     * Keep SSR and the first client paint identical (hidden), then reveal
+     * after mount. Never flip `initial` from visible → hidden after mount —
+     * that blanks the page when canAnimate becomes true.
+     */
     return {
       initial: hidden,
       animate: mounted ? shown : hidden,
@@ -298,7 +304,16 @@ export function Hero({
             className={styles.ctaGroup}
             {...enter({ delay: 0.52, y: 10, duration: 0.9, split: true })}
           >
-            <a className={styles.primary} href="#work">
+            <a
+              className={styles.primary}
+              href="#work"
+              onClick={() => {
+                trackPortfolioCtaClick({
+                  cta_id: "hero_explore_work",
+                  cta_location: "hero",
+                });
+              }}
+            >
               Explore our work <span aria-hidden="true">→</span>
             </a>
           </motion.div>

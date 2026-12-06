@@ -1,10 +1,19 @@
+import type { Metadata } from "next";
 import { Outfit, Syne } from "next/font/google";
 import { Chips, Reveal } from "./components/Reveal";
 import { Hero } from "./components/Hero";
 import { Inquiry } from "./components/Inquiry";
 import { SiteHeader } from "./components/SiteHeader";
+import { FooterLegal } from "./components/tracking/FooterLegal";
 import { Work } from "./components/Work";
 import styles from "./home.module.css";
+
+/** Homepage inherits root metadata; keep a self-canonical only. */
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 const display = Syne({ subsets: ["latin"], weight: ["600", "700", "800"], display: "swap" });
 const sans = Outfit({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
@@ -71,6 +80,7 @@ export default function HomePage() {
       <footer className={styles.footer}>
         <span>EndlesslyGreene</span>
         <span>Web design for contractors and home-service businesses.</span>
+        <FooterLegal />
       </footer>
     </div>
   );
