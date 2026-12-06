@@ -14,6 +14,12 @@ build/
 .turbo/
 *.tsbuildinfo
 
+# Local tooling (never commit Node binaries / toolchains)
+.tools/
+
+# Local review / test screenshots (not site assets)
+review-shots/
+
 # Vercel
 .vercel/
 
