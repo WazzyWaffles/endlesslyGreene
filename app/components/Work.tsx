@@ -1,9 +1,11 @@
 "use client";
 
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useEffect, useRef } from "react";
 import { trackPortfolioProjectView } from "../../lib/tracking";
 import styles from "../home.module.css";
+import { conceptImages, portfolioSizes } from "./media";
+import { Picture } from "./Picture";
 import { useMotionPreference } from "./useMotionPreference";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -14,7 +16,7 @@ const work = [
     name: "Atelier",
     trade: "Architecture",
     line: "An architectural website concept with premium photography, structured services, and a responsive layout shown in the hero.",
-    image: "/concepts/arch-hero-cubic.jpg",
+    imageKey: "arch-hero-cubic" as const,
     alt: "Atelier architecture website concept featuring a modern building exterior",
   },
   {
@@ -22,7 +24,7 @@ const work = [
     name: "Hart & Copper",
     trade: "Plumbing",
     line: "A plumbing website concept with a refined visual identity, considered typography, and a polished, mobile-ready experience.",
-    image: "/concepts/bath-brass.jpg",
+    imageKey: "bath-brass" as const,
     alt: "Hart & Copper plumbing website concept featuring brass bathroom fixtures",
   },
   {
@@ -30,7 +32,7 @@ const work = [
     name: "Groundwork",
     trade: "Landscape",
     line: "A landscape website concept focused on atmosphere, clarity, and a responsive presentation of outdoor project work.",
-    image: "/concepts/terrace-stone.jpg",
+    imageKey: "terrace-stone" as const,
     alt: "Groundwork landscape website concept featuring a stone outdoor terrace",
   },
 ];
@@ -47,6 +49,7 @@ function ProjectCard({
   canAnimate: boolean;
 }) {
   const ref = useRef<HTMLElement | null>(null);
+  const media = conceptImages[project.imageKey];
 
   useEffect(() => {
     const node = ref.current;
@@ -71,7 +74,7 @@ function ProjectCard({
   }, [project.id, project.name]);
 
   return (
-    <motion.article
+    <m.article
       ref={ref}
       className={styles.card}
       initial={{ opacity: 0, y: 40 }}
@@ -84,21 +87,29 @@ function ProjectCard({
         ease,
       }}
     >
-      <motion.img
-        src={project.image}
-        alt={project.alt}
+      <m.div
+        className={styles.cardMedia}
         initial={{ scale: 1.08 }}
         whileInView={{ scale: 1 }}
         whileHover={canAnimate ? { scale: 1.045 } : undefined}
         viewport={{ once: true }}
         transition={{ duration: canAnimate ? 0.9 : 0, ease }}
-      />
+      >
+        <Picture
+          alt={project.alt}
+          sources={[...media.sources]}
+          sizes={portfolioSizes}
+          width={media.width}
+          height={media.height}
+          decoding="async"
+        />
+      </m.div>
       <div>
         <p>Independent concept · {project.trade}</p>
         <h3 className={displayClass}>{project.name}</h3>
         <span>{project.line}</span>
       </div>
-    </motion.article>
+    </m.article>
   );
 }
 
@@ -107,7 +118,7 @@ export function Work({ displayClass }: { displayClass: string }) {
 
   return (
     <section id="work" className={styles.block}>
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-12% 0px" }}
@@ -118,7 +129,7 @@ export function Work({ displayClass }: { displayClass: string }) {
         <p className={styles.intro}>
           Explore our approach to website design across the home-service industry.
         </p>
-      </motion.div>
+      </m.div>
       <div className={styles.cards}>
         {work.map((project, index) => (
           <ProjectCard

@@ -128,6 +128,16 @@
   position: relative;
   width: 82%;
   margin: 0 auto;
+  /* Match studio-display intrinsic ratio so layout is reserved before decode. */
+  aspect-ratio: 1800 / 1387;
+}
+
+.monitorSlot > *,
+.phoneSlot > *,
+.floatLayer,
+.tiltLayer {
+  display: block;
+  width: 100%;
 }
 
 .phoneSlot {
@@ -152,12 +162,14 @@
 .floatLayer {
   /* Promote a stable compositor layer so float doesn't repaint drop-shadows. */
   backface-visibility: hidden;
+  will-change: transform;
 }
 
 .tiltLayer {
   transform-style: preserve-3d;
   transform-origin: center center;
   backface-visibility: hidden;
+  will-change: transform;
 }
 
 .hardware {
@@ -348,11 +360,23 @@
   box-shadow: inset 0 1px 0 rgba(198, 239, 122, 0.28);
 }
 
-.card img {
+.cardMedia {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.cardMedia img,
+.cardMedia picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cardMedia img {
   object-fit: cover;
 }
 
