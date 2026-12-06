@@ -1,0 +1,672 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  color: #f4f1ea;
+  background:
+    linear-gradient(rgba(174, 240, 34, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(174, 240, 34, 0.045) 1px, transparent 1px),
+    #07110d;
+  background-size: 100% 72px, 72px 100%, auto;
+  /* Device overhang + 3D tilt must never create sideways scroll. */
+  overflow-x: clip;
+}
+
+.nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.4rem;
+  background: transparent;
+  border-bottom: 0;
+  backdrop-filter: none;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.logo small {
+  display: block;
+  margin-top: 0.28rem;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c6ef7a;
+}
+
+.logoMark {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.logoMark svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #c6ef7a;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav nav {
+  display: flex;
+  gap: 1.35rem;
+}
+
+.nav nav a {
+  color: #e7e2d6;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.nav nav a:hover {
+  color: #fff;
+}
+
+.navButton {
+  justify-self: end;
+  color: #f4f1ea;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(244, 241, 234, 0.28);
+  border-radius: 10px;
+}
+
+.navButton:hover {
+  border-color: #c6ef7a;
+}
+
+.hero {
+  position: relative;
+  z-index: 3;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3.9rem 1.2rem 0.4rem;
+  overflow: visible;
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.scene {
+  position: relative;
+  /* Device cluster width — monitor centered, phone overhangs right */
+  width: min(1020px, 92vw);
+  margin: 0.05rem auto 0;
+  padding-bottom: 0.35rem;
+  overflow: visible;
+}
+
+.monitorSlot {
+  position: relative;
+  width: 82%;
+  margin: 0 auto;
+}
+
+.phoneSlot {
+  position: absolute;
+  /*
+    Reference photo ratios (measured):
+    - phone width ≈ 19% of monitor
+    - phone height ≈ 52% of monitor (with stand)
+    - ~1/3 of phone overlaps monitor; ~2/3 hangs past the right edge
+    - phone top ≈ 29% down the monitor; bottom sits above the stand foot
+  */
+  right: -1.6%;
+  bottom: 20.5%;
+  width: 15.6%;
+  z-index: 4;
+}
+
+.phoneSlot .hardware {
+  filter: drop-shadow(0 34px 42px rgba(0, 0, 0, 0.55));
+}
+
+.floatLayer {
+  /* Promote a stable compositor layer so float doesn't repaint drop-shadows. */
+  backface-visibility: hidden;
+}
+
+.tiltLayer {
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  backface-visibility: hidden;
+}
+
+.hardware {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.45));
+}
+
+.glow {
+  position: absolute;
+  right: -8vw;
+  top: -6vh;
+  width: min(52vw, 640px);
+  height: min(52vw, 640px);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 40% 45%, rgba(198, 239, 122, 0.2), transparent 28%),
+    radial-gradient(circle at 55% 50%, rgba(88, 176, 16, 0.28), transparent 58%);
+  box-shadow: inset 0 0 0 1px rgba(198, 239, 122, 0.28);
+  pointer-events: none;
+}
+
+.glow::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 239, 122, 0.2);
+}
+
+.panel {
+  position: relative;
+  z-index: 2;
+  width: min(48rem, calc(100% - 2.4rem));
+  margin-top: -5.1rem;
+  text-align: center;
+  padding: 0.55rem 1.35rem 0.5rem;
+  border: 1px solid rgba(163, 230, 53, 0.16);
+  border-radius: 24px;
+  background: rgba(6, 12, 9, 0.52);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(198, 239, 122, 0.1);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 0.32rem;
+  padding: 0.22rem 0.7rem;
+  border: 1px solid rgba(198, 239, 122, 0.45);
+  border-radius: 999px;
+  color: #d7f5a8;
+  font-family: Outfit, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.panel h1 {
+  margin: 0;
+  font-size: clamp(2.05rem, 3.6vw, 3.05rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+
+.lede {
+  max-width: 34rem;
+  margin: 0.1rem 0 0;
+  color: #e4ddd0;
+  font-size: 0.98rem;
+  line-height: 1.22;
+}
+
+.ctaGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.3rem;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.25rem;
+  border-radius: 999px;
+  background: #87d21a;
+  color: #08110c;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.primary:hover {
+  background: #aef022;
+}
+
+.strip {
+  position: relative;
+  z-index: 0;
+  margin: 0.85rem 0 0.9rem;
+  text-align: center;
+  color: #8ea094;
+  font-size: 0.98rem;
+}
+
+.chips {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0 1rem 1rem;
+  list-style: none;
+}
+
+.chips li {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(244, 241, 234, 0.16);
+  border-radius: 999px;
+  color: #e7e2d6;
+  font-size: 0.88rem;
+}
+
+.block,
+.studio {
+  width: min(1120px, calc(100% - 2.4rem));
+  margin: 0 auto;
+  padding: 4.5rem 0 1rem;
+  scroll-margin-top: 4.5rem;
+}
+
+.kicker {
+  margin: 0 0 0.7rem;
+  color: #c6ef7a;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.block h2,
+.studio h2 {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.intro,
+.studio p:last-child {
+  max-width: 38rem;
+  margin: 0.9rem auto 0;
+  text-align: center;
+  color: #d0cbbf;
+  line-height: 1.6;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.card {
+  position: relative;
+  min-height: 26rem;
+  overflow: hidden;
+  border: 1px solid rgba(198, 239, 122, 0.2);
+  border-radius: 22px;
+  background: #0c1a14;
+  box-shadow: inset 0 1px 0 rgba(198, 239, 122, 0.28);
+}
+
+.card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card div {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 1.2rem 1.15rem 1.15rem;
+  background: linear-gradient(transparent, rgba(6, 12, 9, 0.92) 42%);
+}
+
+.card p,
+.card span {
+  margin: 0;
+  color: #d7f5a8;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card h3 {
+  margin: 0.35rem 0 0.3rem;
+  font-size: 1.7rem;
+  letter-spacing: -0.04em;
+}
+
+.card span {
+  color: #f4f1ea;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.98rem;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.services article {
+  min-height: 14rem;
+  padding: 1.4rem 1.25rem;
+  border: 1px solid rgba(198, 239, 122, 0.18);
+  border-radius: 22px;
+  background: rgba(12, 26, 20, 0.72);
+}
+
+.services h3 {
+  margin: 0 0 0.7rem;
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+}
+
+.services p {
+  margin: 0;
+  color: #d0cbbf;
+  line-height: 1.55;
+}
+
+.studio {
+  padding-top: 5rem;
+  padding-bottom: 2rem;
+}
+
+.form {
+  display: grid;
+  gap: 0.85rem;
+  width: min(32rem, 100%);
+  margin: 1.6rem auto 0;
+}
+
+.form label {
+  display: grid;
+  gap: 0.35rem;
+  color: #c5c0b4;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 0.8rem 0.85rem;
+  border: 1px solid rgba(244, 241, 234, 0.18);
+  border-radius: 12px;
+  background: rgba(7, 17, 13, 0.7);
+  color: #f4f1ea;
+  font: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.form input:focus,
+.form textarea:focus {
+  outline: 2px solid #c6ef7a;
+  outline-offset: 1px;
+}
+
+.form button {
+  justify-self: start;
+  margin-top: 0.3rem;
+  padding: 0.8rem 1.3rem;
+  border: 0;
+  border-radius: 999px;
+  background: #87d21a;
+  color: #08110c;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form button:hover {
+  background: #aef022;
+}
+
+.formNote {
+  margin: 0;
+  color: #8ea094;
+  font-size: 0.88rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 4rem;
+  padding: 1.2rem 1.4rem 1.6rem;
+  border-top: 1px solid rgba(198, 239, 122, 0.14);
+  color: #8ea094;
+  font-size: 0.88rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 860px) {
+  .nav {
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .nav nav {
+    display: none;
+  }
+
+  .logo {
+    gap: 0.55rem;
+    font-size: 0.98rem;
+  }
+
+  .logoMark {
+    width: 1.45rem;
+    height: 1.45rem;
+  }
+
+  .navButton {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .cards,
+  .services {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: 22rem;
+  }
+
+  .hero {
+    padding: 3.55rem 1rem 0.35rem;
+  }
+
+  .glow {
+    right: -18vw;
+    top: -4vh;
+    width: min(70vw, 420px);
+    height: min(70vw, 420px);
+  }
+
+  .scene {
+    width: calc(100% + 1.2rem);
+    margin: 0 -0.6rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .monitorSlot {
+    width: 86%;
+  }
+
+  /*
+    Keep the phone clear of the copy panel (stage sits under panel).
+    Slight inward right edge avoids viewport clipping while preserving overhang.
+  */
+  .phoneSlot {
+    right: 0.4%;
+    bottom: 19%;
+    width: 19.5%;
+  }
+
+  .panel {
+    width: min(22rem, calc(100% - 1.35rem));
+    margin-top: -2.15rem;
+    padding: 0.65rem 1.05rem 0.6rem;
+    border-radius: 20px;
+  }
+
+  .panel h1 {
+    font-size: clamp(1.85rem, 7.2vw, 2.35rem);
+  }
+
+  .lede {
+    max-width: 22rem;
+    font-size: 0.94rem;
+    line-height: 1.35;
+  }
+
+  .primary {
+    min-height: 2.85rem;
+    padding: 0.78rem 1.2rem;
+  }
+
+  .block,
+  .studio {
+    width: min(1120px, calc(100% - 1.75rem));
+    padding: 3.4rem 0 0.75rem;
+  }
+
+  .form button {
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  .footer {
+    flex-direction: column;
+    padding: 1.1rem 1rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    padding: 0.7rem 0.85rem;
+  }
+
+  .logo {
+    font-size: 0.92rem;
+  }
+
+  .hero {
+    padding: 3.35rem 0.85rem 0.25rem;
+  }
+
+  .scene {
+    width: calc(100% + 0.9rem);
+    margin: 0 -0.45rem;
+  }
+
+  .monitorSlot {
+    width: 88%;
+  }
+
+  .phoneSlot {
+    right: 1%;
+    bottom: 18.5%;
+    width: 20%;
+  }
+
+  .phoneSlot .hardware {
+    filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.5));
+  }
+
+  .hardware {
+    filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.42));
+  }
+
+  .panel {
+    width: calc(100% - 0.5rem);
+    margin-top: -1.85rem;
+    padding: 0.7rem 0.95rem 0.65rem;
+  }
+
+  .ctaGroup {
+    margin-top: 0.4rem;
+  }
+
+  .chips {
+    gap: 0.5rem;
+    padding: 0 0.75rem 0.85rem;
+  }
+
+  .chips li {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .page * {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Screen — Mobile</title>
+    <style>
+      :root {
+        --bg: #0b0f0d;
+        --charcoal: #121714;
+        --surface: #171d19;
+        --line: rgba(241, 246, 243, 0.1);
+        --mute: rgba(241, 246, 243, 0.38);
+        --green: #87d21a;
+        --green-deep: #58b010;
+        --ink: #08110c;
+        --white: #f4f7f4;
+      }
+
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 780px;
+        height: 1688px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--white);
+        font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+      }
+
+      .site {
+        width: 780px;
+        height: 1688px;
+        display: grid;
+        grid-template-rows: 88px 620px auto auto 1fr;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 28px;
+        background: var(--charcoal);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+        background:
+          linear-gradient(135deg, var(--green) 0 42%, transparent 42% 58%, var(--green-deep) 58%);
+      }
+
+      .brand-lines {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .bar {
+        display: block;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(241, 246, 243, 0.72);
+      }
+
+      .brand-lines .bar:nth-child(1) { width: 78px; }
+      .brand-lines .bar:nth-child(2) { width: 48px; height: 5px; background: var(--mute); }
+
+      .menu {
+        width: 40px;
+        height: 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .menu span {
+        display: block;
+        height: 2px;
+        border-radius: 999px;
+        background: rgba(244, 247, 244, 0.78);
+      }
+      .menu span:nth-child(1) { width: 28px; }
+      .menu span:nth-child(2) { width: 22px; }
+      .menu span:nth-child(3) { width: 18px; }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: #050807;
+      }
+
+      .hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 58% center;
+        display: block;
+        filter: saturate(0.92) contrast(1.05);
+      }
+
+      .hero-veil {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(6, 10, 8, 0.12), rgba(6, 10, 8, 0.78) 78%);
+      }
+
+      .hero-copy {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        bottom: 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .eyebrow {
+        width: 96px;
+        height: 7px;
+        border-radius: 999px;
+        background: rgba(135, 210, 26, 0.75);
+      }
+
+      .headline { display: flex; flex-direction: column; gap: 11px; }
+      .headline .bar:nth-child(1) {
+        width: 86%;
+        height: 20px;
+        background: rgba(244, 247, 244, 0.92);
+      }
+      .headline .bar:nth-child(2) {
+        width: 64%;
+        height: 20px;
+        background: rgba(244, 247, 244, 0.86);
+      }
+
+      .lede-lines { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+      .lede-lines .bar { height: 7px; background: rgba(244, 247, 244, 0.4); }
+      .lede-lines .bar:nth-child(1) { width: 78%; }
+      .lede-lines .bar:nth-child(2) { width: 58%; }
+
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 168px;
+        height: 48px;
+        margin-top: 8px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, #9ae02a, var(--green));
+        box-shadow: 0 10px 22px rgba(87, 176, 16, 0.3);
+      }
+
+      .cta .bar {
+        width: 78px;
+        height: 7px;
+        background: var(--ink);
+        opacity: 0.85;
+      }
+
+      .services {
+        display: grid;
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .service {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        gap: 18px;
+        align-items: center;
+        padding: 22px 28px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .service:last-child { border-bottom: 0; }
+
+      .icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        border: 1.5px solid rgba(135, 210, 26, 0.7);
+        position: relative;
+      }
+
+      .icon::before,
+      .icon::after {
+        content: "";
+        position: absolute;
+        background: var(--green);
+      }
+
+      .service:nth-child(1) .icon::before {
+        left: 10px; top: 19px; width: 20px; height: 2px;
+      }
+      .service:nth-child(1) .icon::after {
+        left: 19px; top: 10px; width: 2px; height: 20px;
+      }
+
+      .service:nth-child(2) .icon::before {
+        left: 11px; top: 11px; width: 16px; height: 16px;
+        border: 2px solid var(--green);
+        background: transparent;
+        border-radius: 3px;
+      }
+
+      .service:nth-child(3) .icon::before {
+        left: 10px; right: 10px; top: 20px; height: 2px;
+      }
+      .service:nth-child(3) .icon::after {
+        left: 13px; right: 13px; top: 14px; height: 2px; opacity: 0.55;
+      }
+
+      .service:nth-child(4) .icon::before {
+        left: 13px; top: 9px; width: 14px; height: 22px;
+        border: 2px solid var(--green);
+        background: transparent;
+        border-radius: 7px 7px 3px 3px;
+      }
+
+      .service-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .service-copy .bar:nth-child(1) {
+        width: 118px;
+        height: 11px;
+        background: rgba(244, 247, 244, 0.84);
+      }
+      .service-copy .bar:nth-child(2) {
+        width: 220px;
+        height: 6px;
+        background: var(--mute);
+      }
+      .service-copy .bar:nth-child(3) {
+        width: 168px;
+        height: 6px;
+        background: var(--mute);
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding: 22px 20px 20px;
+        background: #eef2ef;
+      }
+
+      .shot {
+        position: relative;
+        height: 168px;
+        overflow: hidden;
+        border-radius: 6px;
+        background: #c9d2cb;
+      }
+
+      .shot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .shot-cap {
+        position: absolute;
+        left: 14px;
+        bottom: 12px;
+        width: 62px;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.84);
+      }
+
+      .detail {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 18px;
+        align-items: center;
+        padding: 24px 22px 28px;
+        background: var(--charcoal);
+      }
+
+      .feature-photo {
+        height: 210px;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .feature-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .feature-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .feature-copy .bar:nth-child(1) {
+        width: 78%;
+        height: 12px;
+        background: rgba(244, 247, 244, 0.86);
+      }
+      .feature-copy .bar:nth-child(2),
+      .feature-copy .bar:nth-child(3) {
+        height: 6px;
+        background: var(--mute);
+      }
+      .feature-copy .bar:nth-child(2) { width: 92%; }
+      .feature-copy .bar:nth-child(3) { width: 70%; }
+
+      .feature-copy .cta {
+        width: 132px;
+        height: 42px;
+        margin-top: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="site" aria-hidden="true">
+      <header>
+        <div class="brand">
+          <div class="mark"></div>
+          <div class="brand-lines">
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </div>
+        </div>
+        <div class="menu">
+          <span></span><span></span><span></span>
+        </div>
+      </header>
+
+      <section class="hero">
+        <img src="/concepts/arch-hero-cubic.jpg" alt="" />
+        <div class="hero-veil"></div>
+        <div class="hero-copy">
+          <span class="eyebrow"></span>
+          <div class="headline">
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </div>
+          <div class="lede-lines">
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </div>
+          <div class="cta"><span class="bar"></span></div>
+        </div>
+      </section>
+
+      <section class="services">
+        <article class="service">
+          <div class="icon"></div>
+          <div class="service-copy">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </div>
+        </article>
+        <article class="service">
+          <div class="icon"></div>
+          <div class="service-copy">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </div>
+        </article>
+        <article class="service">
+          <div class="icon"></div>
+          <div class="service-copy">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </div>
+        </article>
+        <article class="service">
+          <div class="icon"></div>
+          <div class="service-copy">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </div>
+        </article>
+      </section>
+
+      <section class="gallery">
+        <figure class="shot">
+          <img src="/concepts/arch-pavilion.jpg" alt="" />
+          <span class="shot-cap"></span>
+        </figure>
+        <figure class="shot">
+          <img src="/concepts/arch-commercial.jpg" alt="" />
+          <span class="shot-cap"></span>
+        </figure>
+        <figure class="shot">
+          <img src="/concepts/terrace-stone.jpg" alt="" />
+          <span class="shot-cap"></span>
+        </figure>
+        <figure class="shot">
+          <img src="/concepts/roof-dusk.jpg" alt="" />
+          <span class="shot-cap"></span>
+        </figure>
+      </section>
+
+      <section class="detail">
+        <div class="feature-photo">
+          <img src="/concepts/arch-atrium.jpg" alt="" />
+        </div>
+        <div class="feature-copy">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <div class="cta"><span class="bar"></span></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
