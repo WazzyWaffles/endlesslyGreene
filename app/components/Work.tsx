@@ -12,18 +12,21 @@ const work = [
     trade: "Architecture",
     line: "An architectural website concept with premium photography, structured services, and a responsive layout shown in the hero.",
     image: "/concepts/arch-hero-cubic.jpg",
+    alt: "Atelier architecture website concept featuring a modern building exterior",
   },
   {
     name: "Hart & Copper",
     trade: "Plumbing",
     line: "A plumbing website concept with a refined visual identity, considered typography, and a polished, mobile-ready experience.",
     image: "/concepts/bath-brass.jpg",
+    alt: "Hart & Copper plumbing website concept featuring brass bathroom fixtures",
   },
   {
     name: "Groundwork",
     trade: "Landscape",
     line: "A landscape website concept focused on atmosphere, clarity, and a responsive presentation of outdoor project work.",
     image: "/concepts/terrace-stone.jpg",
+    alt: "Groundwork landscape website concept featuring a stone outdoor terrace",
   },
 ];
 
@@ -61,7 +64,7 @@ export function Work({ displayClass }: { displayClass: string }) {
           >
             <motion.img
               src={project.image}
-              alt=""
+              alt={project.alt}
               initial={{ scale: 1.08 }}
               whileInView={{ scale: 1 }}
               whileHover={canAnimate ? { scale: 1.045 } : undefined}

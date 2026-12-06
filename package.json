@@ -5,6 +5,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "brand:assets": "node scripts/generate-brand-assets.mjs",
     "test:hero-browsers": "node scripts/hero-cross-browser.mjs"
   },
   "dependencies": {

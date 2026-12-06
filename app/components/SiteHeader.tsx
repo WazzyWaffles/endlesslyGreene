@@ -1,10 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
 import styles from "../home.module.css";
-import { useMotionPreference } from "./useMotionPreference";
-
-const ease = [0.22, 1, 0.36, 1] as const;
 
 const links = [
   ["Work", "#work"],
@@ -13,40 +9,32 @@ const links = [
   ["Contact", "#contact"],
 ];
 
+/**
+ * Plain anchors avoid Motion hydration mismatches on the header.
+ * Hover motion stays in CSS (see .nav a / .navButton in home.module.css).
+ */
 export function SiteHeader() {
-  const { canAnimate } = useMotionPreference();
-
   return (
     <header className={styles.nav}>
-      <a className={styles.logo} href="#top">
+      <a className={styles.logo} href="#top" aria-label="EndlesslyGreene home">
         <span className={styles.logoMark} aria-hidden="true">
-          <svg viewBox="0 0 32 32">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
             <path d="M4 8h10M14 8 9 4M14 8 9 12" />
             <path d="M28 24H18M18 24l5 4M18 24l5-4" />
           </svg>
         </span>
         <span>EndlesslyGreene</span>
       </a>
-      <nav>
+      <nav aria-label="Primary">
         {links.map(([label, href]) => (
-          <motion.a
-            key={href}
-            href={href}
-            whileHover={canAnimate ? { y: -2, color: "#ffffff" } : undefined}
-            transition={{ duration: 0.28, ease }}
-          >
+          <a key={href} href={href}>
             {label}
-          </motion.a>
+          </a>
         ))}
       </nav>
-      <motion.a
-        className={styles.navButton}
-        href="#contact"
-        whileHover={canAnimate ? { y: -2, borderColor: "#c6ef7a" } : undefined}
-        transition={{ duration: 0.28, ease }}
-      >
+      <a className={styles.navButton} href="#contact">
         Contact
-      </motion.a>
+      </a>
     </header>
   );
 }

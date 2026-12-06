@@ -5,7 +5,13 @@ import styles from "./mast.module.css";
 const display = Bodoni_Moda({ subsets: ["latin"], weight: ["500"], display: "swap" });
 const sans = Libre_Franklin({ subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
-export const metadata: Metadata = { title: "Mast — EndlesslyGreene" };
+export const metadata: Metadata = {
+  title: "Mast prototype",
+  robots: { index: false, follow: false },
+  alternates: {
+    canonical: "/prototypes/mast",
+  },
+};
 
 export default function MastPrototype() {
   return (
@@ -26,7 +32,10 @@ export default function MastPrototype() {
         <p className={sans.className}>Independent concept · Plumbing</p>
       </section>
       <figure>
-        <img src="/concepts/bath-brass.jpg" alt="" />
+        <img
+          src="/concepts/bath-brass.jpg"
+          alt="Hart & Copper plumbing concept photograph of brass bathroom fixtures"
+        />
         <figcaption>
           <strong>Fixtures and repipes.</strong>
           <span>The quiet work behind the wall.</span>

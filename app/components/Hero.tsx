@@ -135,6 +135,11 @@ export function Hero({
             ease: easeOut,
           };
 
+    /**
+     * Keep SSR and the first client paint identical (hidden), then reveal
+     * after mount. Never flip `initial` from visible → hidden after mount —
+     * that blanks the page when canAnimate becomes true.
+     */
     return {
       initial: hidden,
       animate: mounted ? shown : hidden,
