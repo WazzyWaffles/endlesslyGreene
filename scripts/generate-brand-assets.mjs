@@ -25,22 +25,13 @@ const COLORS = {
   line: "rgba(174, 240, 34, 0.08)",
 };
 
-/**
- * Favicon SVG — two-tone L-cycle mark matching brand-assets/favicon-source.png.
- * Dark green top (←) + lime bottom (→), with a clear center gap.
- */
-function faviconSvg() {
-  const dark = "#69b839";
-  const lime = "#baf749";
-  // Chunky filled L-arrows matching brand-assets/favicon-source.png.
+/** Favicon SVG embeds a crisp raster of favicon-source.png (exact brand mark). */
+async function faviconSvg() {
+  const png128 = await renderFaviconIcon(128, { transparent: true });
+  const b64 = png128.toString("base64");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="EndlesslyGreene">
-  <rect x="20.5" y="4.8" width="6.2" height="9.4" fill="${dark}"/>
-  <rect x="11.5" y="9.2" width="15.2" height="5" fill="${dark}"/>
-  <polygon points="5.8,11.7 11.5,8.2 11.5,15.2" fill="${dark}"/>
-  <rect x="5.3" y="17.8" width="6.2" height="9.4" fill="${lime}"/>
-  <rect x="5.3" y="17.8" width="15.2" height="5" fill="${lime}"/>
-  <polygon points="26.2,20.3 20.5,16.8 20.5,23.8" fill="${lime}"/>
+  <image href="data:image/png;base64,${b64}" width="32" height="32" preserveAspectRatio="xMidYMid meet"/>
 </svg>`;
 }
 
@@ -249,10 +240,6 @@ async function renderMarkIcon(size, { transparent = true } = {}) {
 }
 
 async function generateIcons() {
-  const svg = faviconSvg();
-  writeFileSync(join(outPublic, "favicon.svg"), svg);
-  writeFileSync(join(outApp, "icon.svg"), svg);
-
   // Persist extracted lockup + mark for reuse
   mkdirSync(join(outPublic, "brand"), { recursive: true });
   const lockup = await prepareDarkLogoLockup();
@@ -280,6 +267,11 @@ async function generateIcons() {
     buffers[size] = buf;
     console.log(`wrote ${path.replace(root + "/", "")} (${buf.length} bytes)`);
   }
+
+  const svg = await faviconSvg();
+  writeFileSync(join(outPublic, "favicon.svg"), svg);
+  writeFileSync(join(outApp, "icon.svg"), svg);
+  console.log(`wrote favicon.svg + app/icon.svg (${svg.length} bytes)`);
 
   // Apple touch: solid dark plate (iOS fills transparent icons with black otherwise)
   const apple = await renderFaviconIcon(180, { transparent: false });
