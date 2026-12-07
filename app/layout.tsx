@@ -39,6 +39,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  // Prefer explicit public/ icons over App Router icon file conventions
+  // so the head does not emit duplicate favicon links.
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
@@ -53,7 +55,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: SITE_URL,
+    // Path form resolves against metadataBase (no trailing slash).
+    url: "/",
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
@@ -87,7 +90,6 @@ export const metadata: Metadata = {
           noimageindex: true,
         },
       },
-  category: "technology",
 };
 
 export const viewport: Viewport = {

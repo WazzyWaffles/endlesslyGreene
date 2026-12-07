@@ -8,15 +8,24 @@ import { CookiePreferencesButton } from "../components/tracking/CookiePreference
 import {
   LEGAL_EFFECTIVE_DATE_DISPLAY,
   LEGAL_ENTITY_DESCRIPTION,
+  pageSocialMetadata,
   SITE_CONTACT_EMAIL,
   SITE_NAME,
   SITE_URL,
 } from "../../lib/site";
 
+const privacyTitle = "Privacy Policy";
+const privacyDescription = `How ${SITE_NAME} handles information on this website, including cookies and Google Analytics.`;
+
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: `How ${SITE_NAME} handles information on this website, including cookies and Google Analytics.`,
+  title: privacyTitle,
+  description: privacyDescription,
   alternates: { canonical: "/privacy" },
+  ...pageSocialMetadata({
+    title: `${privacyTitle} | ${SITE_NAME}`,
+    description: privacyDescription,
+    path: "/privacy",
+  }),
 };
 
 export default function PrivacyPage() {

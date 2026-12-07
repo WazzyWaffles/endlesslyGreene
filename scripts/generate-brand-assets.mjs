@@ -392,11 +392,9 @@ async function generateOgImage() {
     .jpeg({ quality: 88, mozjpeg: true })
     .toBuffer();
 
-  const ogPath = join(outPublic, "og-image.jpg");
-  writeFileSync(ogPath, composed);
-  console.log(`wrote public/og-image.jpg (${composed.length} bytes)`);
-
-  // App Router file conventions (special metadata routes)
+  // App Router file conventions (special metadata routes).
+  // Do not write legacy public/og-image.* duplicates — those create
+  // obsolete crawlable assets alongside opengraph-image.png.
   const ogPng = await sharp(composed)
     .png({ compressionLevel: 9, effort: 10 })
     .toBuffer();
@@ -407,14 +405,6 @@ async function generateOgImage() {
   writeFileSync(join(outApp, "opengraph-image.alt.txt"), alt);
   writeFileSync(join(outApp, "twitter-image.alt.txt"), alt);
   console.log(`wrote app/opengraph-image.png + twitter-image.png (${ogPng.length} bytes)`);
-
-  // Optimized public PNG twin for explicit metadata URLs
-  const ogPngPublic = await sharp(composed)
-    .resize(1200, 630)
-    .png({ compressionLevel: 9, effort: 10 })
-    .toBuffer();
-  writeFileSync(join(outPublic, "og-image.png"), ogPngPublic);
-  console.log(`wrote public/og-image.png (${ogPngPublic.length} bytes)`);
 }
 
 async function main() {

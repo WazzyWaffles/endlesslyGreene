@@ -17,7 +17,7 @@ export function JsonLd() {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
-    url: SITE_URL,
+    url: absoluteUrl("/"),
     logo: {
       "@type": "ImageObject",
       url: logoUrl,
@@ -31,7 +31,7 @@ export function JsonLd() {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     name: SITE_NAME,
-    url: SITE_URL,
+    url: absoluteUrl("/"),
     description: SITE_DESCRIPTION,
     inLanguage: "en-US",
     publisher: {

@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { Syne } from "next/font/google";
+import {
+  pageSocialMetadata,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+} from "../lib/site";
 import { Chips, Reveal } from "./components/Reveal";
 import { Hero } from "./components/Hero";
 import { Inquiry } from "./components/Inquiry";
@@ -10,11 +15,16 @@ import { FooterLegal } from "./components/tracking/FooterLegal";
 import { Work } from "./components/Work";
 import styles from "./home.module.css";
 
-/** Homepage inherits root metadata; keep a self-canonical only. */
+/** Homepage self-canonical + explicit social URL aligned with root metadata. */
 export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  ...pageSocialMetadata({
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    path: "/",
+  }),
 };
 
 /** Display face only — body/sans comes from root Outfit. */

@@ -1,26 +1,24 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "../lib/site";
+import { absoluteUrl } from "../lib/site";
 
 /**
  * Only public, indexable routes. Prototype and screen mockups are excluded.
+ * lastModified is omitted unless a real content-change date is known.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: SITE_URL,
-      lastModified: new Date(),
+      url: absoluteUrl("/"),
       changeFrequency: "monthly",
       priority: 1,
     },
     {
-      url: `${SITE_URL}/privacy`,
-      lastModified: new Date(),
+      url: absoluteUrl("/privacy"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
-      url: `${SITE_URL}/terms`,
-      lastModified: new Date(),
+      url: absoluteUrl("/terms"),
       changeFrequency: "yearly",
       priority: 0.3,
     },

@@ -7,13 +7,18 @@ const display = Syne({ subsets: ["latin"], weight: ["700"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "Page not found",
+  description: "The requested page is not available on EndlesslyGreene.",
   robots: {
     index: false,
     follow: false,
   },
-  // Do not inherit the homepage canonical onto error responses.
+  // Do not inherit the homepage canonical or social URL onto error responses.
   alternates: {
     canonical: null,
+  },
+  openGraph: {
+    title: "Page not found | EndlesslyGreene",
+    description: "The requested page is not available on EndlesslyGreene.",
   },
 };
 

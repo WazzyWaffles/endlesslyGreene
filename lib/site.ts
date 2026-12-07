@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 /**
  * Canonical production site configuration for metadata, robots, sitemap,
  * and structured data. Only verified business facts belong here.
@@ -5,8 +7,9 @@
 export const SITE_URL = "https://www.endlesslygreene.com";
 export const SITE_NAME = "EndlesslyGreene";
 export const SITE_TITLE = "EndlesslyGreene | Web Design for Contractors";
+/** Matches the approved SEO master-plan homepage description. */
 export const SITE_DESCRIPTION =
-  "Professional website design, development, hosting and maintenance for contractors and home-service businesses. Explore our work.";
+  "Professional website design, development, hosting and maintenance for contractors and home-service businesses.";
 export const SITE_CONTACT_EMAIL = "info@endlesslygreene.com";
 
 /**
@@ -34,7 +37,67 @@ export function isProductionIndexingEnabled(): boolean {
   return process.env.VERCEL_ENV === "production";
 }
 
+/**
+ * Absolute URL for a site path.
+ * Matches Next.js metadata canonical resolution (no trailing slash).
+ */
 export function absoluteUrl(path = "/"): string {
   if (!path || path === "/") return SITE_URL;
-  return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return `${SITE_URL}${normalized.replace(/\/+$/, "")}`;
+}
+
+/** Path-only canonical form used in Metadata.alternates.canonical. */
+export function canonicalPath(path = "/"): string {
+  if (!path || path === "/") return "/";
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  return normalized.replace(/\/+$/, "") || "/";
+}
+
+type PageSocialInput = {
+  title: string;
+  description: string;
+  path?: string;
+};
+
+/** Shared social image alt (matches app/opengraph-image.alt.txt). */
+export const SITE_OG_IMAGE_ALT =
+  "EndlesslyGreene — web design for contractors, with desktop and mobile website artwork";
+
+/**
+ * Page-level Open Graph + Twitter overrides so interior routes do not inherit
+ * the homepage social title/URL. Images are set explicitly because defining
+ * openGraph on a page can drop App Router file-convention images.
+ */
+export function pageSocialMetadata({
+  title,
+  description,
+  path = "/",
+}: PageSocialInput): Pick<Metadata, "openGraph" | "twitter"> {
+  const url = canonicalPath(path);
+  const images = [
+    {
+      url: "/opengraph-image.png",
+      width: 1200,
+      height: 630,
+      alt: SITE_OG_IMAGE_ALT,
+    },
+  ];
+  return {
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      siteName: SITE_NAME,
+      title,
+      description,
+      url,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/twitter-image.png"],
+    },
+  };
 }

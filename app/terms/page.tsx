@@ -7,15 +7,24 @@ import {
 import {
   LEGAL_EFFECTIVE_DATE_DISPLAY,
   LEGAL_ENTITY_DESCRIPTION,
+  pageSocialMetadata,
   SITE_CONTACT_EMAIL,
   SITE_NAME,
   SITE_URL,
 } from "../../lib/site";
 
+const termsTitle = "Terms of Use";
+const termsDescription = `Basic terms for using the ${SITE_NAME} website.`;
+
 export const metadata: Metadata = {
-  title: "Terms of Use",
-  description: `Basic terms for using the ${SITE_NAME} website.`,
+  title: termsTitle,
+  description: termsDescription,
   alternates: { canonical: "/terms" },
+  ...pageSocialMetadata({
+    title: `${termsTitle} | ${SITE_NAME}`,
+    description: termsDescription,
+    path: "/terms",
+  }),
 };
 
 export default function TermsPage() {
