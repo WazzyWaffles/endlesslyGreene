@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Familjen_Grotesk } from "next/font/google";
+import { Outfit } from "next/font/google";
 import { JsonLd } from "./components/JsonLd";
 import { TrackingRoot } from "./components/tracking/TrackingRoot";
 import {
@@ -11,10 +11,16 @@ import {
 } from "../lib/site";
 import "./globals.css";
 
-const grotesk = Familjen_Grotesk({
+/**
+ * Single body font for the whole site (homepage + legal).
+ * Removes the unused Familjen Grotesk download that previously sat on <html>.
+ */
+const sans = Outfit({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   display: "swap",
+  preload: true,
+  adjustFontFallback: true,
 });
 
 const allowIndexing = isProductionIndexingEnabled();
@@ -94,7 +100,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-US" className={grotesk.className}>
+    <html lang="en-US" className={sans.className}>
       <body>
         <noscript>
           <style>{`

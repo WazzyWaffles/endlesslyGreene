@@ -35,7 +35,9 @@ export function TrackingEffects() {
     if (!ready || !trackingAllowed) return;
 
     const thresholds = [25, 50, 75, 90];
-    const onScroll = () => {
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
       const doc = document.documentElement;
       const scrollTop = window.scrollY || doc.scrollTop;
       const height = doc.scrollHeight - doc.clientHeight;
@@ -47,10 +49,15 @@ export function TrackingEffects() {
         }
       }
     };
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(measure);
+    };
 
-    onScroll();
+    measure();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
+      if (frame) window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
     };
   }, [trackingAllowed, ready, pathname]);

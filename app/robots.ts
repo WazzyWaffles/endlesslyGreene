@@ -15,7 +15,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/prototypes/", "/screen/"],
+      // Prototypes and HTML mockups are blocked in production middleware;
+      // keep disallow as a crawler hint if paths ever become reachable.
+      disallow: ["/prototypes/", "/screen/", "/brand-assets/", "/scripts/"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

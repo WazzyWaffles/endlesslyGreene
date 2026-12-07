@@ -109,7 +109,27 @@ export default function PrivacyPage() {
           The site is hosted on Vercel. Analytics, when enabled, is provided by
           Google through Google Tag Manager and Google Analytics 4. Those
           providers process data under their own terms and privacy policies.
+          Hosting and analytics providers may process technical data in the
+          United States or other countries where they operate.
         </p>
+      </section>
+
+      <section className={styles.section}>
+        <h2>What we do not do (today)</h2>
+        <ul>
+          <li>
+            We do not run Meta Pixel or other advertising pixels on this site at
+            this time.
+          </li>
+          <li>
+            We do not operate user accounts, paid checkout, or a live inquiry
+            backend on this site.
+          </li>
+          <li>
+            We do not claim certification under any specific privacy statute in
+            this policy; see counsel before asserting compliance labels.
+          </li>
+        </ul>
       </section>
 
       <section className={styles.section}>

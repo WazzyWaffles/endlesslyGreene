@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import type { ReactNode } from "react";
 import styles from "../home.module.css";
 import { useMotionPreference } from "./useMotionPreference";
@@ -19,7 +19,7 @@ export function Reveal({
   const { canAnimate } = useMotionPreference();
 
   return (
-    <motion.section
+    <m.section
       id={id}
       className={className}
       initial={{ opacity: 0, y: 28 }}
@@ -28,7 +28,7 @@ export function Reveal({
       transition={{ duration: canAnimate ? 0.85 : 0, ease }}
     >
       {children}
-    </motion.section>
+    </m.section>
   );
 }
 
@@ -38,7 +38,7 @@ export function Chips() {
 
   return (
     <>
-      <motion.p
+      <m.p
         className={styles.strip}
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -46,8 +46,8 @@ export function Chips() {
         transition={{ duration: canAnimate ? 0.7 : 0, ease }}
       >
         Website design, development, hosting, and maintenance.
-      </motion.p>
-      <motion.ul
+      </m.p>
+      <m.ul
         className={styles.chips}
         initial="hidden"
         whileInView="show"
@@ -62,7 +62,7 @@ export function Chips() {
         }}
       >
         {items.map((item) => (
-          <motion.li
+          <m.li
             key={item}
             variants={{
               hidden: { opacity: 0, y: 10 },
@@ -74,9 +74,9 @@ export function Chips() {
             }}
           >
             {item}
-          </motion.li>
+          </m.li>
         ))}
-      </motion.ul>
+      </m.ul>
     </>
   );
 }

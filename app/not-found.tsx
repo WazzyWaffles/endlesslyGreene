@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Outfit, Syne } from "next/font/google";
+import { Syne } from "next/font/google";
 import styles from "./home.module.css";
 
 const display = Syne({ subsets: ["latin"], weight: ["700"], display: "swap" });
-const sans = Outfit({ subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className={`${styles.page} ${sans.className}`}>
+    <div className={styles.page}>
       <main
         id="top"
         style={{

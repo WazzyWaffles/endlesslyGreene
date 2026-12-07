@@ -1,9 +1,11 @@
 "use client";
 
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useEffect, useState } from "react";
 import { trackPortfolioCtaClick } from "../../lib/tracking";
 import styles from "../home.module.css";
+import { iphoneAtelier, studioDisplay } from "./media";
+import { Picture } from "./Picture";
 import { useMotionPreference } from "./useMotionPreference";
 import { useProximityTilt } from "./useProximityTilt";
 
@@ -12,13 +14,7 @@ const easeOut = [0.16, 1, 0.3, 1] as const;
 /** Near-sine curve for looping float (pair with repeatType: "mirror"). */
 const floatEase = [0.37, 0, 0.63, 1] as const;
 
-export function Hero({
-  displayClass,
-  sansClass,
-}: {
-  displayClass: string;
-  sansClass: string;
-}) {
+export function Hero({ displayClass }: { displayClass: string }) {
   const { mounted, canAnimate, reduce } = useMotionPreference();
   const [pageVisible, setPageVisible] = useState(true);
   const [monitorFloatReady, setMonitorFloatReady] = useState(false);
@@ -211,7 +207,7 @@ export function Hero({
           {/* measureRef on slots — layout-stable, so float doesn't jitter tilt */}
           <div className={styles.monitorSlot} ref={monitorTilt.measureRef}>
             {/* 1. Entrance — opacity / y / scale only */}
-            <motion.div
+            <m.div
               {...enter({
                 delay: 0,
                 y: compact ? 24 : 36,
@@ -223,7 +219,7 @@ export function Hero({
               }}
             >
               {/* 2. Continuous float — independent of entrance + tilt */}
-              <motion.div
+              <m.div
                 className={styles.floatLayer}
                 {...float({
                   ready: monitorFloatReady,
@@ -232,22 +228,27 @@ export function Hero({
                 })}
               >
                 {/* 3. Pointer-reactive rotation — MotionValues only */}
-                <motion.div
+                <m.div
                   className={styles.tiltLayer}
                   style={monitorTilt.style}
                 >
-                  <img
+                  <Picture
                     className={styles.hardware}
-                    src="/devices/studio-display.png"
                     alt=""
+                    sources={[...studioDisplay.sources]}
+                    sizes={studioDisplay.sizes}
+                    width={studioDisplay.width}
+                    height={studioDisplay.height}
+                    priority
+                    decoding="async"
                   />
-                </motion.div>
-              </motion.div>
-            </motion.div>
+                </m.div>
+              </m.div>
+            </m.div>
           </div>
 
           <div className={styles.phoneSlot} ref={phoneTilt.measureRef}>
-            <motion.div
+            <m.div
               {...enter({
                 delay: 0.12,
                 y: compact ? 18 : 28,
@@ -258,7 +259,7 @@ export function Hero({
                 if (canAnimate) setPhoneFloatReady(true);
               }}
             >
-              <motion.div
+              <m.div
                 className={styles.floatLayer}
                 {...float({
                   ready: phoneFloatReady,
@@ -267,40 +268,45 @@ export function Hero({
                   rotate: compact ? 0.4 : 0.55,
                 })}
               >
-                <motion.div
+                <m.div
                   className={styles.tiltLayer}
                   style={phoneTilt.style}
                 >
-                  <img
+                  <Picture
                     className={styles.hardware}
-                    src="/devices/iphone-atelier.png"
                     alt=""
+                    sources={[...iphoneAtelier.sources]}
+                    sizes={iphoneAtelier.sizes}
+                    width={iphoneAtelier.width}
+                    height={iphoneAtelier.height}
+                    priority
+                    decoding="async"
                   />
-                </motion.div>
-              </motion.div>
-            </motion.div>
+                </m.div>
+              </m.div>
+            </m.div>
           </div>
         </div>
       </div>
 
-      <div className={`${styles.panel} ${sansClass}`}>
+      <div className={styles.panel}>
         <div className={styles.copy}>
-          <motion.h1
+          <m.h1
             className={displayClass}
             {...enter({ delay: 0.28, y: 14, duration: 1, split: true })}
           >
             Your business.
             <br />
             Better represented.
-          </motion.h1>
-          <motion.p
+          </m.h1>
+          <m.p
             className={styles.lede}
             {...enter({ delay: 0.4, y: 12, duration: 0.95, split: true })}
           >
             We design, develop, and manage professional websites exclusively for
             contractors and home-service businesses.
-          </motion.p>
-          <motion.div
+          </m.p>
+          <m.div
             className={styles.ctaGroup}
             {...enter({ delay: 0.52, y: 10, duration: 0.9, split: true })}
           >
@@ -316,7 +322,7 @@ export function Hero({
             >
               Explore our work <span aria-hidden="true">→</span>
             </a>
-          </motion.div>
+          </m.div>
         </div>
       </div>
 

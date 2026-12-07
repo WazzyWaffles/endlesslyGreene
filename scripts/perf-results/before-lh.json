@@ -1,0 +1,456 @@
+{
+  "phase": "before-lh",
+  "url": "http://127.0.0.1:3456/",
+  "capturedAt": "2026-12-06T22:13:19.259Z",
+  "lighthouse": {
+    "desktop": {
+      "formFactor": "desktop",
+      "performanceScore": 65,
+      "metrics": {
+        "FCP": {
+          "score": 0.9,
+          "displayValue": "0.9 s",
+          "numericValue": 917.0128
+        },
+        "LCP": {
+          "score": 0,
+          "displayValue": "25.9 s",
+          "numericValue": 25896.266000000003
+        },
+        "TBT": {
+          "score": 0.73,
+          "displayValue": "230 ms",
+          "numericValue": 231
+        },
+        "CLS": {
+          "score": 1,
+          "displayValue": "0",
+          "numericValue": 0
+        },
+        "SI": {
+          "score": 0.92,
+          "displayValue": "1.2 s",
+          "numericValue": 1244.5151840430449
+        },
+        "TTI": {
+          "score": 0,
+          "displayValue": "26.7 s",
+          "numericValue": 26684.191320000005
+        },
+        "INP": null
+      },
+      "opportunities": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 21 KiB",
+          "numericValue": 0,
+          "wasteBytes": 21344
+        },
+        {
+          "id": "total-byte-weight",
+          "title": "Avoid enormous network payloads",
+          "score": 0.5,
+          "displayValue": "Total size was 6,155 KiB",
+          "numericValue": 6302955,
+          "wasteBytes": null
+        }
+      ],
+      "diagnostics": {
+        "lcpElement": null,
+        "networkRequests": 24
+      }
+    },
+    "mobile": {
+      "formFactor": "mobile",
+      "performanceScore": 72,
+      "metrics": {
+        "FCP": {
+          "score": 1,
+          "displayValue": "0.9 s",
+          "numericValue": 915.1529
+        },
+        "LCP": {
+          "score": 0,
+          "displayValue": "25.9 s",
+          "numericValue": 25893.941124999998
+        },
+        "TBT": {
+          "score": 0.91,
+          "displayValue": "180 ms",
+          "numericValue": 182
+        },
+        "CLS": {
+          "score": 1,
+          "displayValue": "0",
+          "numericValue": 0
+        },
+        "SI": {
+          "score": 1,
+          "displayValue": "0.9 s",
+          "numericValue": 946.0980859181025
+        },
+        "TTI": {
+          "score": 0,
+          "displayValue": "26.7 s",
+          "numericValue": 26681.8199475
+        },
+        "INP": null
+      },
+      "opportunities": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 21 KiB",
+          "numericValue": 0,
+          "wasteBytes": 21344
+        },
+        {
+          "id": "total-byte-weight",
+          "title": "Avoid enormous network payloads",
+          "score": 0.5,
+          "displayValue": "Total size was 6,155 KiB",
+          "numericValue": 6302955,
+          "wasteBytes": null
+        }
+      ],
+      "diagnostics": {
+        "lcpElement": null,
+        "networkRequests": 24
+      }
+    }
+  },
+  "playwright": [
+    {
+      "browser": "chromium",
+      "navMs": 2929,
+      "desktop": {
+        "fcp": 276,
+        "lcp": null,
+        "cls": 0,
+        "ttfb": 8.899999856948853,
+        "domContentLoaded": 122.20000004768372,
+        "loadEvent": 208.89999985694885,
+        "transferSizeTotal": 6290550,
+        "jsBytes": 161393,
+        "cssBytes": 8558,
+        "imgBytes": 6034027,
+        "fontBytes": 86572,
+        "resourceCount": 21,
+        "images": [
+          {
+            "src": "http://127.0.0.1:3456/devices/studio-display.png",
+            "naturalWidth": 2800,
+            "naturalHeight": 2157,
+            "displayWidth": 836,
+            "displayHeight": 644,
+            "loading": "",
+            "fetchPriority": "auto",
+            "decoding": "",
+            "complete": true
+          },
+          {
+            "src": "http://127.0.0.1:3456/devices/iphone-atelier.png",
+            "naturalWidth": 1076,
+            "naturalHeight": 2200,
+            "displayWidth": 159,
+            "displayHeight": 325,
+            "loading": "",
+            "fetchPriority": "auto",
+            "decoding": "",
+            "complete": true
+          },
+          {
+            "src": "http://127.0.0.1:3456/concepts/arch-hero-cubic.jpg",
+            "naturalWidth": 1280,
+            "naturalHeight": 720,
+            "displayWidth": 390,
+            "displayHeight": 447,
+            "loading": "",
+            "fetchPriority": "auto",
+            "decoding": "",
+            "complete": true
+          },
+          {
+            "src": "http://127.0.0.1:3456/concepts/bath-brass.jpg",
+            "naturalWidth": 1280,
+            "naturalHeight": 720,
+            "displayWidth": 390,
+            "displayHeight": 447,
+            "loading": "",
+            "fetchPriority": "auto",
+            "decoding": "",
+            "complete": true
+          },
+          {
+            "src": "http://127.0.0.1:3456/concepts/terrace-stone.jpg",
+            "naturalWidth": 1280,
+            "naturalHeight": 720,
+            "displayWidth": 390,
+            "displayHeight": 447,
+            "loading": "",
+            "fetchPriority": "auto",
+            "decoding": "",
+            "complete": true
+          }
+        ],
+        "thirdParty": [],
+        "heroSrc": [
+          {
+            "src": "studio-display.png",
+            "natural": "2800x2157",
+            "display": "836x644",
+            "loading": "",
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "iphone-atelier.png",
+            "natural": "1076x2200",
+            "display": "159x325",
+            "loading": "",
+            "fetchPriority": "auto"
+          }
+        ],
+        "interactionDelay": 22.90000009536743
+      },
+      "mobile": {
+        "fcp": 144,
+        "lcp": null,
+        "cls": 0,
+        "images": [
+          {
+            "src": "studio-display.png",
+            "displayWidth": 332,
+            "naturalWidth": 2800,
+            "loading": ""
+          },
+          {
+            "src": "iphone-atelier.png",
+            "displayWidth": 76,
+            "naturalWidth": 1076,
+            "loading": ""
+          },
+          {
+            "src": "arch-hero-cubic.jpg",
+            "displayWidth": 389,
+            "naturalWidth": 1280,
+            "loading": ""
+          },
+          {
+            "src": "bath-brass.jpg",
+            "displayWidth": 389,
+            "naturalWidth": 1280,
+            "loading": ""
+          },
+          {
+            "src": "terrace-stone.jpg",
+            "displayWidth": 389,
+            "naturalWidth": 1280,
+            "loading": ""
+          }
+        ]
+      },
+      "renderProbe": {
+        "frames": 40,
+        "avgFrameMs": 27.367499999999996,
+        "maxFrameMs": 33.40000000000009
+      },
+      "network": {
+        "responseCount": 66,
+        "imageBytes": 6032527,
+        "scriptBytes": 1671,
+        "fontBytes": 257016,
+        "images": [
+          {
+            "url": "devices/studio-display.png",
+            "bytes": 3432128,
+            "type": "image/png"
+          },
+          {
+            "url": "devices/iphone-atelier.png",
+            "bytes": 1546181,
+            "type": "image/png"
+          },
+          {
+            "url": "concepts/arch-hero-cubic.jpg",
+            "bytes": 220869,
+            "type": "image/jpeg"
+          },
+          {
+            "url": "concepts/bath-brass.jpg",
+            "bytes": 314480,
+            "type": "image/jpeg"
+          },
+          {
+            "url": "concepts/terrace-stone.jpg",
+            "bytes": 518869,
+            "type": "image/jpeg"
+          },
+          {
+            "url": "devices/studio-display.png",
+            "bytes": null,
+            "type": ""
+          },
+          {
+            "url": "devices/iphone-atelier.png",
+            "bytes": null,
+            "type": ""
+          },
+          {
+            "url": "concepts/arch-hero-cubic.jpg",
+            "bytes": null,
+            "type": ""
+          },
+          {
+            "url": "concepts/bath-brass.jpg",
+            "bytes": null,
+            "type": ""
+          },
+          {
+            "url": "concepts/terrace-stone.jpg",
+            "bytes": null,
+            "type": ""
+          },
+          {
+            "url": "devices/studio-display.png",
+            "bytes": null,
+            "type": ""
+          },
+          {
+            "url": "devices/iphone-atelier.png",
+            "bytes": null,
+            "type": ""
+          },
+          {
+            "url": "concepts/arch-hero-cubic.jpg",
+            "bytes": null,
+            "type": ""
+          },
+          {
+            "url": "concepts/bath-brass.jpg",
+            "bytes": null,
+            "type": ""
+          },
+          {
+            "url": "concepts/terrace-stone.jpg",
+            "bytes": null,
+            "type": ""
+          }
+        ],
+        "scripts": [
+          {
+            "url": "webpack-c791cd2d601315b5.js",
+            "bytes": null
+          },
+          {
+            "url": "main-app-94751a2441912f08.js",
+            "bytes": 557
+          },
+          {
+            "url": "619-ba102abea3e3d0e4.js",
+            "bytes": null
+          },
+          {
+            "url": "4bd1b696-c023c6e3521b1417.js",
+            "bytes": null
+          },
+          {
+            "url": "255-73938ce8a8eac1ad.js",
+            "bytes": null
+          },
+          {
+            "url": "not-found-0e4326d738d4d527.js",
+            "bytes": null
+          },
+          {
+            "url": "layout-aaefa0347036df12.js",
+            "bytes": null
+          },
+          {
+            "url": "page-5ccc2bd852b004e7.js",
+            "bytes": null
+          },
+          {
+            "url": "668-472289d95ae5264f.js",
+            "bytes": null
+          },
+          {
+            "url": "webpack-c791cd2d601315b5.js",
+            "bytes": null
+          },
+          {
+            "url": "4bd1b696-c023c6e3521b1417.js",
+            "bytes": null
+          },
+          {
+            "url": "255-73938ce8a8eac1ad.js",
+            "bytes": null
+          },
+          {
+            "url": "main-app-94751a2441912f08.js",
+            "bytes": 557
+          },
+          {
+            "url": "619-ba102abea3e3d0e4.js",
+            "bytes": null
+          },
+          {
+            "url": "layout-aaefa0347036df12.js",
+            "bytes": null
+          },
+          {
+            "url": "not-found-0e4326d738d4d527.js",
+            "bytes": null
+          },
+          {
+            "url": "668-472289d95ae5264f.js",
+            "bytes": null
+          },
+          {
+            "url": "page-5ccc2bd852b004e7.js",
+            "bytes": null
+          },
+          {
+            "url": "webpack-c791cd2d601315b5.js",
+            "bytes": null
+          },
+          {
+            "url": "4bd1b696-c023c6e3521b1417.js",
+            "bytes": null
+          },
+          {
+            "url": "255-73938ce8a8eac1ad.js",
+            "bytes": null
+          },
+          {
+            "url": "main-app-94751a2441912f08.js",
+            "bytes": 557
+          },
+          {
+            "url": "619-ba102abea3e3d0e4.js",
+            "bytes": null
+          },
+          {
+            "url": "layout-aaefa0347036df12.js",
+            "bytes": null
+          },
+          {
+            "url": "not-found-0e4326d738d4d527.js",
+            "bytes": null
+          },
+          {
+            "url": "668-472289d95ae5264f.js",
+            "bytes": null
+          },
+          {
+            "url": "page-5ccc2bd852b004e7.js",
+            "bytes": null
+          }
+        ],
+        "thirdPartyHosts": []
+      }
+    }
+  ]
+}
