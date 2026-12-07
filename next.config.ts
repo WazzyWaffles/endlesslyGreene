@@ -1,12 +1,23 @@
 import type { NextConfig } from "next";
+import {
+  CSP_REPORT_ONLY_HEADER,
+  ENFORCED_SECURITY_HEADERS,
+} from "./lib/security/headers";
 
 const nextConfig: NextConfig = {
+  // Do not advertise the framework in responses.
+  poweredByHeader: false,
+
+  // Keep client bundles free of source maps in production.
+  productionBrowserSourceMaps: false,
+
   images: {
     formats: ["image/avif", "image/webp"],
   },
+
   async redirects() {
     return [
-      // Canonical host: apex → www (permanent).
+      // Canonical host: apex → www (permanent). Vercel also enforces HTTPS.
       {
         source: "/:path*",
         has: [{ type: "host", value: "endlesslygreene.com" }],
@@ -15,15 +26,42 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+
   async headers() {
+    const securityHeaders = [
+      ...ENFORCED_SECURITY_HEADERS,
+      CSP_REPORT_ONLY_HEADER,
+    ];
+
     return [
       {
-        // Static HTML mockups under /screen are not public marketing pages.
+        source: "/:path*",
+        headers: securityHeaders,
+      },
+      {
+        // Defense in depth if /screen is ever reachable outside production gate.
         source: "/screen/:path*",
         headers: [
           {
             key: "X-Robots-Tag",
             value: "noindex, nofollow",
+          },
+          {
+            key: "Cache-Control",
+            value: "no-store",
+          },
+        ],
+      },
+      {
+        source: "/prototypes/:path*",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+          {
+            key: "Cache-Control",
+            value: "no-store",
           },
         ],
       },
