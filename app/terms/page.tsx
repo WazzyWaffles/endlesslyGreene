@@ -4,23 +4,38 @@ import {
   LegalShell,
   legalStyles as styles,
 } from "../components/legal/LegalShell";
+import { PageJsonLd } from "../components/PageJsonLd";
 import {
   LEGAL_EFFECTIVE_DATE_DISPLAY,
   LEGAL_ENTITY_DESCRIPTION,
+  pageSocialMetadata,
   SITE_CONTACT_EMAIL,
   SITE_NAME,
   SITE_URL,
 } from "../../lib/site";
 
+const termsTitle = "Terms of Use";
+const termsDescription = `Basic terms for using the ${SITE_NAME} website.`;
+
 export const metadata: Metadata = {
-  title: "Terms of Use",
-  description: `Basic terms for using the ${SITE_NAME} website.`,
+  title: termsTitle,
+  description: termsDescription,
   alternates: { canonical: "/terms" },
+  ...pageSocialMetadata({
+    title: `${termsTitle} | ${SITE_NAME}`,
+    description: termsDescription,
+    path: "/terms",
+  }),
 };
 
 export default function TermsPage() {
   return (
     <LegalShell kicker="Terms" title="Terms of Use" current="terms">
+      <PageJsonLd
+        path="/terms"
+        name={termsTitle}
+        description={termsDescription}
+      />
       <p className={styles.meta}>Effective: {LEGAL_EFFECTIVE_DATE_DISPLAY}</p>
       <p className={styles.lede}>
         These Terms of Use apply to {SITE_URL}, operated by {SITE_NAME} (

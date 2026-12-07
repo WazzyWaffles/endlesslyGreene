@@ -4,24 +4,39 @@ import {
   LegalShell,
   legalStyles as styles,
 } from "../components/legal/LegalShell";
+import { PageJsonLd } from "../components/PageJsonLd";
 import { CookiePreferencesButton } from "../components/tracking/CookiePreferencesButton";
 import {
   LEGAL_EFFECTIVE_DATE_DISPLAY,
   LEGAL_ENTITY_DESCRIPTION,
+  pageSocialMetadata,
   SITE_CONTACT_EMAIL,
   SITE_NAME,
   SITE_URL,
 } from "../../lib/site";
 
+const privacyTitle = "Privacy Policy";
+const privacyDescription = `How ${SITE_NAME} handles information on this website, including cookies and Google Analytics.`;
+
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: `How ${SITE_NAME} handles information on this website, including cookies and Google Analytics.`,
+  title: privacyTitle,
+  description: privacyDescription,
   alternates: { canonical: "/privacy" },
+  ...pageSocialMetadata({
+    title: `${privacyTitle} | ${SITE_NAME}`,
+    description: privacyDescription,
+    path: "/privacy",
+  }),
 };
 
 export default function PrivacyPage() {
   return (
     <LegalShell kicker="Privacy" title="Privacy Policy" current="privacy">
+      <PageJsonLd
+        path="/privacy"
+        name={privacyTitle}
+        description={privacyDescription}
+      />
       <p className={styles.meta}>Effective: {LEGAL_EFFECTIVE_DATE_DISPLAY}</p>
       <p className={styles.lede}>
         This Privacy Policy describes how {SITE_NAME} ({LEGAL_ENTITY_DESCRIPTION})
