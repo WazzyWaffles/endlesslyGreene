@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="EndlesslyGreene">
-  <g fill="none" stroke="#b8f000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M4 10h10M14 10 9 5M14 10 9 15"/>
-    <path d="M28 22H18M18 22l5 5M18 22l5-5"/>
+  <g fill="none" stroke="#b8f000" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M23.5 6.5 V11 H12.5"/>
+    <path d="M8.5 25.5 V21 H19.5"/>
+  </g>
+  <g fill="#b8f000">
+    <path d="M8.4 11 L12.8 8.4 V13.6 Z"/>
+    <path d="M23.6 21 L19.2 18.4 V23.6 Z"/>
   </g>
 </svg>
