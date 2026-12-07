@@ -26,22 +26,81 @@ const COLORS = {
 };
 
 /**
- * Favicon SVG — L-cycle arrows spaced for 16–32px legibility.
- * (logo-dark.png interlocks on one center line; that collapses at favicon size.)
+ * Favicon SVG — two-tone L-cycle mark matching brand-assets/favicon-source.png.
+ * Dark green top (←) + lime bottom (→), with a clear center gap.
  */
 function faviconSvg() {
-  const green = "#b8f000";
+  const dark = "#69b839";
+  const lime = "#baf749";
+  // Chunky filled L-arrows matching brand-assets/favicon-source.png.
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="EndlesslyGreene">
-  <g fill="none" stroke="${green}" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M23.5 6.5 V11 H12.5"/>
-    <path d="M8.5 25.5 V21 H19.5"/>
-  </g>
-  <g fill="${green}">
-    <path d="M8.4 11 L12.8 8.4 V13.6 Z"/>
-    <path d="M23.6 21 L19.2 18.4 V23.6 Z"/>
-  </g>
+  <rect x="20.5" y="4.8" width="6.2" height="9.4" fill="${dark}"/>
+  <rect x="11.5" y="9.2" width="15.2" height="5" fill="${dark}"/>
+  <polygon points="5.8,11.7 11.5,8.2 11.5,15.2" fill="${dark}"/>
+  <rect x="5.3" y="17.8" width="6.2" height="9.4" fill="${lime}"/>
+  <rect x="5.3" y="17.8" width="15.2" height="5" fill="${lime}"/>
+  <polygon points="26.2,20.3 20.5,16.8 20.5,23.8" fill="${lime}"/>
 </svg>`;
+}
+
+/** Preferred favicon raster source (knock black → transparent). */
+async function prepareFaviconMark() {
+  const src = join(root, "brand-assets/favicon-source.png");
+  const { data, info } = await sharp(src)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  for (let i = 0; i < data.length; i += 4) {
+    const r = data[i];
+    const g = data[i + 1];
+    const b = data[i + 2];
+    if (r < 20 && g < 20 && b < 20) {
+      data[i + 3] = 0;
+    } else if (r < 40 && g < 40 && b < 40) {
+      const t = (r + g + b) / 3;
+      data[i + 3] = Math.min(255, Math.round(t * 6));
+    }
+  }
+
+  return sharp(data, {
+    raw: { width: info.width, height: info.height, channels: 4 },
+  })
+    .trim({ threshold: 8 })
+    .png()
+    .toBuffer();
+}
+
+async function renderFaviconIcon(size, { transparent = true } = {}) {
+  const mark = await prepareFaviconMark();
+  const pad = Math.round(size * (transparent ? 0.1 : 0.14));
+  const inner = size - pad * 2;
+  const placed = await sharp(mark)
+    .resize({
+      width: inner,
+      height: inner,
+      fit: "contain",
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    })
+    .png()
+    .toBuffer();
+
+  const background = transparent
+    ? { r: 0, g: 0, b: 0, alpha: 0 }
+    : { r: 7, g: 17, b: 13, alpha: 255 };
+
+  return sharp({
+    create: {
+      width: size,
+      height: size,
+      channels: 4,
+      background,
+    },
+  })
+    .composite([{ input: placed, left: pad, top: pad }])
+    .png({ compressionLevel: 9, effort: 10 })
+    .toBuffer();
 }
 
 /** Load provided dark logo, knock black to transparent, trim to lockup. */
@@ -209,29 +268,21 @@ async function generateIcons() {
     192: join(outIcons, "icon-192.png"),
   };
 
+  // Persist the approved favicon mark for reuse
+  const faviconMark = await prepareFaviconMark();
+  writeFileSync(join(root, "brand-assets/favicon-mark.png"), faviconMark);
+
   const buffers = {};
   for (const [sizeStr, path] of Object.entries(sizes)) {
     const size = Number(sizeStr);
-    // Rasterize the spaced SVG mark — not logo-dark.png (interlock reads as a blob at ≤32px).
-    const buf = await svgToPng(svg, size);
+    const buf = await renderFaviconIcon(size, { transparent: true });
     writeFileSync(path, buf);
     buffers[size] = buf;
     console.log(`wrote ${path.replace(root + "/", "")} (${buf.length} bytes)`);
   }
 
   // Apple touch: solid dark plate (iOS fills transparent icons with black otherwise)
-  const appleMark = await svgToPng(svg, 148);
-  const apple = await sharp({
-    create: {
-      width: 180,
-      height: 180,
-      channels: 4,
-      background: { r: 7, g: 17, b: 13, alpha: 255 },
-    },
-  })
-    .composite([{ input: appleMark, left: 16, top: 16 }])
-    .png({ compressionLevel: 9, effort: 10 })
-    .toBuffer();
+  const apple = await renderFaviconIcon(180, { transparent: false });
   writeFileSync(join(outIcons, "apple-touch-icon.png"), apple);
   writeFileSync(join(outApp, "apple-icon.png"), apple);
   console.log("wrote public/icons/apple-touch-icon.png + app/apple-icon.png");
