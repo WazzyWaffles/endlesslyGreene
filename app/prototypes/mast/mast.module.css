@@ -1,0 +1,105 @@
+.mast {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 7.5rem 1fr minmax(18rem, 38vw);
+  background: #0c0c0c;
+  color: #f3f1ec;
+}
+
+.mast aside {
+  border-right: 1px solid #2a2a2a;
+  padding: 1.4rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9a9a9a;
+}
+
+.mast aside p {
+  margin: 0;
+}
+
+.mast aside p:first-child {
+  color: #d7f5a4;
+  margin-bottom: auto;
+}
+
+.mast section {
+  min-height: 100vh;
+  padding: 1.5rem 0.4rem 1.5rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mast h1 {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(5.4rem, 9.4vw, 9.2rem);
+  line-height: 0.78;
+  letter-spacing: -0.05em;
+}
+
+.mast section p {
+  margin: 1.2rem 0 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #bdbdbd;
+}
+
+.mast figure {
+  margin: 0;
+  position: relative;
+  min-height: 100vh;
+}
+
+.mast img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mast figcaption {
+  position: absolute;
+  left: 1.2rem;
+  right: 1.2rem;
+  bottom: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: #f7f4ee;
+}
+
+.mast figcaption span {
+  color: #e7e2d8;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 800px) {
+  .mast {
+    grid-template-columns: 1fr;
+  }
+
+  .mast aside {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-right: 0;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .mast aside p:first-child {
+    margin-bottom: 0;
+    width: 100%;
+  }
+
+  .mast figure {
+    min-height: 70vh;
+  }
+}
