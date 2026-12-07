@@ -40,15 +40,16 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   icons: {
+    // Versioned paths force browsers (esp. Arc) to drop sticky favicon caches.
     icon: [
-      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/icons/icon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icons/icon-48.png", sizes: "48x48", type: "image/png" },
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/favicon-v2.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/icons/favicon-v2.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-32-v2.png", sizes: "32x32", type: "image/png" },
+      { url: "/icons/icon-48-v2.png", sizes: "48x48", type: "image/png" },
+      { url: "/icons/icon-192-v2.png", sizes: "192x192", type: "image/png" },
     ],
-    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
-    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/icons/apple-touch-icon-v2.png", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/icons/favicon-v2.ico"],
   },
   openGraph: {
     type: "website",
