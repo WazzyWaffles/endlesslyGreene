@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { INDEXABLE_CONTENT_PATHS } from "../lib/content-routes";
 import { absoluteUrl } from "../lib/site";
 
 /**
@@ -6,7 +7,7 @@ import { absoluteUrl } from "../lib/site";
  * lastModified is omitted unless a real content-change date is known.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  const core: MetadataRoute.Sitemap = [
     {
       url: absoluteUrl("/"),
       changeFrequency: "monthly",
@@ -23,4 +24,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     },
   ];
+
+  const content: MetadataRoute.Sitemap = INDEXABLE_CONTENT_PATHS.map((path) => ({
+    url: absoluteUrl(path),
+    changeFrequency: "monthly" as const,
+    priority: path.startsWith("/services/")
+      ? 0.8
+      : path.startsWith("/industries/")
+        ? 0.7
+        : path.startsWith("/work/")
+          ? 0.6
+          : 0.65,
+  }));
+
+  return [...core, ...content];
 }

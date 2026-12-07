@@ -1,6 +1,7 @@
 "use client";
 
 import { m } from "motion/react";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { trackPortfolioProjectView } from "../../lib/tracking";
 import styles from "../home.module.css";
@@ -13,6 +14,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const work = [
   {
     id: "atelier",
+    href: "/work/atelier",
     name: "Atelier",
     trade: "Architecture",
     line: "An architectural website concept with premium photography, structured services, and a responsive layout shown in the hero.",
@@ -21,6 +23,7 @@ const work = [
   },
   {
     id: "hart-copper",
+    href: "/work/hart-copper",
     name: "Hart & Copper",
     trade: "Plumbing",
     line: "A plumbing website concept with a refined visual identity, considered typography, and a polished, mobile-ready experience.",
@@ -29,6 +32,7 @@ const work = [
   },
   {
     id: "groundwork",
+    href: "/work/groundwork",
     name: "Groundwork",
     trade: "Landscape",
     line: "A landscape website concept focused on atmosphere, clarity, and a responsive presentation of outdoor project work.",
@@ -106,7 +110,9 @@ function ProjectCard({
       </m.div>
       <div>
         <p>Independent concept · {project.trade}</p>
-        <h3 className={displayClass}>{project.name}</h3>
+        <h3 className={displayClass}>
+          <Link href={project.href}>{project.name}</Link>
+        </h3>
         <span>{project.line}</span>
       </div>
     </m.article>
