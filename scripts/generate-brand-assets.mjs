@@ -26,19 +26,20 @@ const COLORS = {
 };
 
 /**
- * Favicon SVG — L-cycle arrows from logo-dark.png, transparent background.
+ * Favicon SVG — L-cycle arrows spaced for 16–32px legibility.
+ * (logo-dark.png interlocks on one center line; that collapses at favicon size.)
  */
 function faviconSvg() {
   const green = "#b8f000";
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="EndlesslyGreene">
-  <g fill="none" stroke="${green}" stroke-width="3.1" stroke-linecap="butt" stroke-linejoin="miter">
-    <path d="M22.5 7 V16 H11.5"/>
-    <path d="M9.5 25 V16 H20.5"/>
+  <g fill="none" stroke="${green}" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M23.5 6.5 V11 H12.5"/>
+    <path d="M8.5 25.5 V21 H19.5"/>
   </g>
   <g fill="${green}">
-    <path d="M11.5 16 L16 11.8 V20.2 Z"/>
-    <path d="M20.5 16 L25 11.8 V20.2 Z"/>
+    <path d="M8.4 11 L12.8 8.4 V13.6 Z"/>
+    <path d="M23.6 21 L19.2 18.4 V23.6 Z"/>
   </g>
 </svg>`;
 }
@@ -211,14 +212,26 @@ async function generateIcons() {
   const buffers = {};
   for (const [sizeStr, path] of Object.entries(sizes)) {
     const size = Number(sizeStr);
-    const buf = await renderMarkIcon(size, { transparent: true });
+    // Rasterize the spaced SVG mark — not logo-dark.png (interlock reads as a blob at ≤32px).
+    const buf = await svgToPng(svg, size);
     writeFileSync(path, buf);
     buffers[size] = buf;
     console.log(`wrote ${path.replace(root + "/", "")} (${buf.length} bytes)`);
   }
 
   // Apple touch: solid dark plate (iOS fills transparent icons with black otherwise)
-  const apple = await renderMarkIcon(180, { transparent: false });
+  const appleMark = await svgToPng(svg, 148);
+  const apple = await sharp({
+    create: {
+      width: 180,
+      height: 180,
+      channels: 4,
+      background: { r: 7, g: 17, b: 13, alpha: 255 },
+    },
+  })
+    .composite([{ input: appleMark, left: 16, top: 16 }])
+    .png({ compressionLevel: 9, effort: 10 })
+    .toBuffer();
   writeFileSync(join(outIcons, "apple-touch-icon.png"), apple);
   writeFileSync(join(outApp, "apple-icon.png"), apple);
   console.log("wrote public/icons/apple-touch-icon.png + app/apple-icon.png");
