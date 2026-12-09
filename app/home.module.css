@@ -386,9 +386,9 @@
   top: 0;
   left: 0;
   right: 0;
-  /* Top of card → a little past "Website demo · Roofing" */
+  /* Reach under the text panel so the site can fade beneath it */
   width: 100%;
-  height: calc(100% - 9.25rem);
+  height: calc(100% - 5.75rem);
   overflow: hidden;
   background: #0c1a14;
 }
@@ -462,15 +462,27 @@
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 1;
+  z-index: 3;
   display: grid;
   grid-template-rows: auto 2.4em 5.2em;
   align-content: end;
-  padding: 1.15rem 1.15rem 1.15rem;
+  /* Extra top pad lifts the panel past the green kicker */
+  padding: 5rem 1.15rem 1.15rem;
+  /*
+    Soft feather from transparent → card color.
+    Green kicker sits in the darkened zone; fully opaque before media clip.
+  */
   background: linear-gradient(
-    rgba(6, 12, 9, 0.15) 0%,
-    rgba(6, 12, 9, 0.88) 28%,
-    rgba(6, 12, 9, 0.96) 100%
+    to bottom,
+    rgba(12, 26, 20, 0) 0%,
+    rgba(12, 26, 20, 0.06) 6%,
+    rgba(12, 26, 20, 0.16) 14%,
+    rgba(12, 26, 20, 0.34) 24%,
+    rgba(12, 26, 20, 0.58) 34%,
+    rgba(12, 26, 20, 0.8) 42%,
+    rgba(12, 26, 20, 0.94) 50%,
+    #0c1a14 58%,
+    #0c1a14 100%
   );
 }
 
