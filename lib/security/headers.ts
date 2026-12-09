@@ -18,10 +18,8 @@ export const ENFORCED_SECURITY_HEADERS: { key: string; value: string }[] = [
     key: "X-Content-Type-Options",
     value: "nosniff",
   },
-  {
-    key: "X-Frame-Options",
-    value: "DENY",
-  },
+  // X-Frame-Options is set per-route in next.config.ts so /embed can be
+  // SAMEORIGIN while the rest of the site stays DENY.
   {
     key: "Referrer-Policy",
     value: "strict-origin-when-cross-origin",
@@ -116,6 +114,7 @@ export function buildContentSecurityPolicy(): string {
     ].join(" "),
     [
       "frame-src",
+      "'self'",
       "https://www.googletagmanager.com",
       "https://td.doubleclick.net",
       "https://www.facebook.com",

@@ -64,7 +64,7 @@ await heroPng(
   [360, 540],
 );
 
-for (const name of ["arch-hero-cubic", "bath-brass", "terrace-stone"]) {
+for (const name of ["csi-roofers", "mccarty-roofing", "dillon-roofing"]) {
   console.log(`Concept ${name}`);
   await conceptJpg(
     `public/concepts/${name}.jpg`,

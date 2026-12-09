@@ -39,6 +39,20 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
+        // Live portfolio miniatures (X-Frame-Options set in middleware).
+        source: "/embed/:path*",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+          {
+            key: "Cache-Control",
+            value: "no-store",
+          },
+        ],
+      },
+      {
         // Defense in depth if /screen is ever reachable outside production gate.
         source: "/screen/:path*",
         headers: [

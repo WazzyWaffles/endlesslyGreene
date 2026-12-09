@@ -14,24 +14,37 @@ function isBlockedPath(pathname: string): boolean {
 }
 
 export function middleware(request: NextRequest) {
-  if (process.env.NODE_ENV !== "production") {
-    return NextResponse.next();
-  }
+  const { pathname } = request.nextUrl;
 
-  if (isBlockedPath(request.nextUrl.pathname)) {
+  if (process.env.NODE_ENV === "production" && isBlockedPath(pathname)) {
     return new NextResponse("Not Found", {
       status: 404,
       headers: {
         "Content-Type": "text/plain; charset=utf-8",
         "X-Robots-Tag": "noindex, nofollow",
         "Cache-Control": "no-store",
+        "X-Frame-Options": "DENY",
       },
     });
   }
 
-  return NextResponse.next();
+  const response = NextResponse.next();
+  // Portfolio embeds must be frameable on this origin; everything else stays locked down.
+  response.headers.set(
+    "X-Frame-Options",
+    pathname.startsWith("/embed/") ? "SAMEORIGIN" : "DENY",
+  );
+  return response;
 }
 
 export const config = {
-  matcher: ["/prototypes/:path*", "/screen/:path*"],
+  matcher: [
+    "/prototypes/:path*",
+    "/screen/:path*",
+    "/embed/:path*",
+    /*
+      Apply X-Frame-Options site-wide without touching Next internals or static binaries.
+    */
+    "/((?!_next/static|_next/image|.*\\.(?:ico|png|jpg|jpeg|gif|webp|avif|svg|css|js|map|txt|xml|woff2?)$).*)",
+  ],
 };

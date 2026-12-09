@@ -41,57 +41,57 @@ export const iphoneAtelier = {
 } as const;
 
 export const conceptImages = {
-  "arch-hero-cubic": {
+  "csi-roofers": {
     width: 800,
-    height: 450,
+    height: 3402,
     sources: [
       {
         width: 480,
-        avif: "/concepts/arch-hero-cubic-w480.avif",
-        webp: "/concepts/arch-hero-cubic-w480.webp",
-        fallback: "/concepts/arch-hero-cubic-w480.jpg",
+        avif: "/concepts/csi-roofers-w480.avif?v=3",
+        webp: "/concepts/csi-roofers-w480.webp?v=3",
+        fallback: "/concepts/csi-roofers-w480.jpg?v=3",
       },
       {
         width: 800,
-        avif: "/concepts/arch-hero-cubic-w800.avif",
-        webp: "/concepts/arch-hero-cubic-w800.webp",
-        fallback: "/concepts/arch-hero-cubic-w800.jpg",
+        avif: "/concepts/csi-roofers-w800.avif?v=3",
+        webp: "/concepts/csi-roofers-w800.webp?v=3",
+        fallback: "/concepts/csi-roofers-w800.jpg?v=3",
       },
     ],
   },
-  "bath-brass": {
+  "mccarty-roofing": {
     width: 800,
-    height: 450,
+    height: 3574,
     sources: [
       {
         width: 480,
-        avif: "/concepts/bath-brass-w480.avif",
-        webp: "/concepts/bath-brass-w480.webp",
-        fallback: "/concepts/bath-brass-w480.jpg",
+        avif: "/concepts/mccarty-roofing-w480.avif?v=3",
+        webp: "/concepts/mccarty-roofing-w480.webp?v=3",
+        fallback: "/concepts/mccarty-roofing-w480.jpg?v=3",
       },
       {
         width: 800,
-        avif: "/concepts/bath-brass-w800.avif",
-        webp: "/concepts/bath-brass-w800.webp",
-        fallback: "/concepts/bath-brass-w800.jpg",
+        avif: "/concepts/mccarty-roofing-w800.avif?v=3",
+        webp: "/concepts/mccarty-roofing-w800.webp?v=3",
+        fallback: "/concepts/mccarty-roofing-w800.jpg?v=3",
       },
     ],
   },
-  "terrace-stone": {
+  "dillon-roofing": {
     width: 800,
-    height: 450,
+    height: 2869,
     sources: [
       {
         width: 480,
-        avif: "/concepts/terrace-stone-w480.avif",
-        webp: "/concepts/terrace-stone-w480.webp",
-        fallback: "/concepts/terrace-stone-w480.jpg",
+        avif: "/concepts/dillon-roofing-w480.avif?v=3",
+        webp: "/concepts/dillon-roofing-w480.webp?v=3",
+        fallback: "/concepts/dillon-roofing-w480.jpg?v=3",
       },
       {
         width: 800,
-        avif: "/concepts/terrace-stone-w800.avif",
-        webp: "/concepts/terrace-stone-w800.webp",
-        fallback: "/concepts/terrace-stone-w800.jpg",
+        avif: "/concepts/dillon-roofing-w800.avif?v=3",
+        webp: "/concepts/dillon-roofing-w800.webp?v=3",
+        fallback: "/concepts/dillon-roofing-w800.jpg?v=3",
       },
     ],
   },
