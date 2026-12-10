@@ -234,7 +234,7 @@ export function Hero({ displayClass }: { displayClass: string }) {
                 >
                   <Picture
                     className={styles.hardware}
-                    alt=""
+                    alt="Atelier architecture website concept on a Studio Display, featuring a modern glass villa at dusk"
                     sources={[...studioDisplay.sources]}
                     sizes={studioDisplay.sizes}
                     width={studioDisplay.width}
@@ -274,7 +274,7 @@ export function Hero({ displayClass }: { displayClass: string }) {
                 >
                   <Picture
                     className={styles.hardware}
-                    alt=""
+                    alt="Atelier architecture website concept on an iPhone, featuring a contemporary home hero"
                     sources={[...iphoneAtelier.sources]}
                     sizes={iphoneAtelier.sizes}
                     width={iphoneAtelier.width}
