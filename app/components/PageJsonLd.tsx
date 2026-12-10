@@ -9,6 +9,7 @@ type PageJsonLdProps = {
 /**
  * WebPage + BreadcrumbList for interior routes.
  * Uses only the page title/description already shown to visitors.
+ * Does not emit a competing homepage WebPage entity.
  */
 export function PageJsonLd({ path, name, description }: PageJsonLdProps) {
   const url = absoluteUrl(path);

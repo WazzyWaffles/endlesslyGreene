@@ -28,6 +28,9 @@ export const SERVICE_LINKS: ContentLink[] = [
 ];
 
 export const INDUSTRY_LINKS: ContentLink[] = [
+  { href: "/industries/roofing", label: "Roofing" },
+  { href: "/industries/hvac", label: "HVAC" },
+  { href: "/industries/remodeling", label: "Remodeling" },
   { href: "/industries/plumbing", label: "Plumbing" },
   { href: "/industries/landscaping", label: "Landscaping" },
   { href: "/industries/construction", label: "Construction & architecture" },
@@ -35,6 +38,22 @@ export const INDUSTRY_LINKS: ContentLink[] = [
 
 /** Short labels for section nav; page H1s stay descriptive. */
 export const RESOURCE_LINKS: ContentLink[] = [
+  {
+    href: "/resources/best-contractor-websites",
+    label: "Best contractor websites",
+  },
+  {
+    href: "/resources/website-redesign-cost",
+    label: "Redesign cost",
+  },
+  {
+    href: "/resources/website-maintenance-cost",
+    label: "Maintenance cost",
+  },
+  {
+    href: "/resources/custom-vs-template",
+    label: "Custom vs template",
+  },
   {
     href: "/resources/professional-contractor-website",
     label: "Professional sites",

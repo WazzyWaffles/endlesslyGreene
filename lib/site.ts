@@ -6,10 +6,11 @@ import type { Metadata } from "next";
  */
 export const SITE_URL = "https://www.endlesslygreene.com";
 export const SITE_NAME = "EndlesslyGreene";
-export const SITE_TITLE = "EndlesslyGreene | Web Design for Contractors";
-/** Matches the approved SEO master-plan homepage description. */
+/** Homepage primary title — contractor website design cluster (KEYWORD_MAPPING v2). */
+export const SITE_TITLE = "Premium Contractor Website Design | EndlesslyGreene";
+/** Homepage meta description — trimmed to preferred 140–155 character range. */
 export const SITE_DESCRIPTION =
-  "Professional website design, development, hosting and maintenance for contractors and home-service businesses.";
+  "EndlesslyGreene designs custom websites for contractors, roofing, HVAC and remodeling businesses. Build credibility with professional web design.";
 export const SITE_CONTACT_EMAIL = "info@endlesslygreene.com";
 
 /**

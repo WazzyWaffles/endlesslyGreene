@@ -334,13 +334,65 @@
   line-height: 1.05;
 }
 
-.intro,
-.studio p:last-child {
-  max-width: 38rem;
+.intro {
+  max-width: 40rem;
   margin: 0.9rem auto 0;
   text-align: center;
   color: #d0cbbf;
   line-height: 1.6;
+}
+
+.prose {
+  max-width: 40rem;
+  margin: 1.15rem auto 0;
+  display: grid;
+  gap: 0.95rem;
+  color: #d0cbbf;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.prose p {
+  margin: 0;
+}
+
+.prose a {
+  color: #c6ef7a;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.prose a:hover {
+  color: #aef022;
+}
+
+.faq {
+  max-width: 40rem;
+  margin: 2rem auto 0;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.faqItem {
+  padding: 1.15rem 1.2rem;
+  border: 1px solid rgba(198, 239, 122, 0.16);
+  border-radius: 18px;
+  background: rgba(12, 26, 20, 0.55);
+}
+
+.faqItem h3 {
+  margin: 0 0 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #f1f6f3;
+}
+
+.faqItem p {
+  margin: 0;
+  color: #d0cbbf;
+  line-height: 1.6;
+  font-size: 0.98rem;
 }
 
 .cards {
@@ -516,26 +568,51 @@
 
 .services {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
   margin-top: 2rem;
 }
 
-.services article {
-  min-height: 14rem;
+.serviceCard {
+  display: grid;
+  align-content: start;
+  min-height: 12.5rem;
   padding: 1.4rem 1.25rem;
   border: 1px solid rgba(198, 239, 122, 0.18);
   border-radius: 22px;
   background: rgba(12, 26, 20, 0.72);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
-.services h3 {
+.serviceCard:hover {
+  border-color: rgba(198, 239, 122, 0.45);
+  background: rgba(16, 34, 26, 0.88);
+  transform: translateY(-2px);
+}
+
+.serviceCard:focus-visible {
+  outline: 2px solid #c6ef7a;
+  outline-offset: 3px;
+}
+
+.services h3,
+.serviceCard h3 {
   margin: 0 0 0.7rem;
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   letter-spacing: -0.03em;
 }
 
-.services p {
+.serviceCard:hover h3 {
+  color: #c6ef7a;
+}
+
+.services p,
+.serviceCard p {
   margin: 0;
   color: #d0cbbf;
   line-height: 1.55;
@@ -660,6 +737,15 @@
   .cards,
   .services {
     grid-template-columns: 1fr;
+  }
+
+  .serviceCard {
+    min-height: 0;
+  }
+
+  .prose,
+  .faq {
+    max-width: 100%;
   }
 
   .card {

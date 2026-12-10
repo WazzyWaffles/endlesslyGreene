@@ -46,21 +46,35 @@
 .topNav {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
-  font-size: 0.78rem;
+  justify-content: flex-end;
+  gap: 0.65rem 1rem;
+  max-width: min(42rem, 100%);
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .topNav a {
   color: #c5c0b4;
   text-decoration: none;
+  padding: 0.35rem 0;
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
 }
 
 .topNav a:hover,
 .topNav a[aria-current="page"] {
   color: #c6ef7a;
+}
+
+.brand:focus-visible,
+.footer a:focus-visible,
+.section a:focus-visible,
+.topNav a:focus-visible {
+  outline: 2px solid #c6ef7a;
+  outline-offset: 3px;
 }
 
 .main {
@@ -129,6 +143,146 @@
 
 .section a {
   color: #c6ef7a;
+}
+
+.section h3 {
+  margin: 1.1rem 0 0.45rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #e7e2d6;
+}
+
+.figure {
+  margin: 0 0 1.75rem;
+  overflow: hidden;
+  border: 1px solid rgba(198, 239, 122, 0.16);
+  border-radius: 18px;
+  background: rgba(12, 26, 20, 0.72);
+}
+
+.figureImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.figureImgCover {
+  display: block;
+  width: 100%;
+  max-height: 26rem;
+  height: 26rem;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/** Full-bleed site viewport: keep left/right edges visible, no side crop. */
+.figureImgContain {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 32rem;
+  object-fit: contain;
+  object-position: top center;
+  vertical-align: top;
+  background: #0a1210;
+}
+
+/**
+ * Studio Display + iPhone pair.
+ * Equal left/right inset: monitor left edge and phone right edge
+ * sit the same distance from the figure box.
+ */
+.figureDevices {
+  overflow: hidden;
+}
+
+.deviceScene {
+  --inset: 1.25rem;
+  --phone-w: 15.6%;
+  --phone-overlap: 5.2%; /* ~1/3 of phone overlaps the monitor */
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 1.15rem var(--inset) 1.35rem;
+  box-sizing: border-box;
+}
+
+.deviceMonitor {
+  position: relative;
+  /* Content-box width: leave room for the phone overhang past the monitor. */
+  width: calc(100% - var(--phone-w) + var(--phone-overlap));
+  margin: 0;
+  aspect-ratio: 1800 / 1387;
+}
+
+.deviceMonitor img,
+.devicePhone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.45));
+}
+
+.devicePhone {
+  position: absolute;
+  /* Match --inset so right gap equals the in-flow monitor’s left gap. */
+  right: var(--inset);
+  bottom: 20.5%;
+  width: var(--phone-w);
+  z-index: 2;
+}
+
+.devicePhone img {
+  filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.55));
+}
+
+@media (max-width: 640px) {
+  .deviceScene {
+    --inset: 0.95rem;
+    --phone-w: 16.2%;
+    --phone-overlap: 5.4%;
+    padding: 0.85rem var(--inset) 1.05rem;
+  }
+
+  .devicePhone {
+    bottom: 19.5%;
+  }
+}
+
+.figureCaption {
+  margin: 0;
+  padding: 0.75rem 1rem 0.9rem;
+  color: #8ea094;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  border-top: 1px solid rgba(198, 239, 122, 0.12);
+}
+
+.faq {
+  display: grid;
+  gap: 0.95rem;
+  margin-top: 0.35rem;
+}
+
+.faqItem {
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(198, 239, 122, 0.14);
+  border-radius: 14px;
+  background: rgba(12, 26, 20, 0.45);
+}
+
+.faqItem h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  color: #f1f6f3;
+}
+
+.faqItem p {
+  margin: 0;
+  color: #c5c0b4;
+  line-height: 1.55;
+  font-size: 0.96rem;
 }
 
 .footer {

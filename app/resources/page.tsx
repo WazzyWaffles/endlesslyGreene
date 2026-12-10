@@ -25,6 +25,14 @@ export const metadata: Metadata = {
 };
 
 const RESOURCE_TITLES: Record<string, string> = {
+  "/resources/best-contractor-websites":
+    "What makes the best contractor websites",
+  "/resources/website-redesign-cost":
+    "Website redesign cost: what drives the price",
+  "/resources/website-maintenance-cost":
+    "How much does website maintenance cost?",
+  "/resources/custom-vs-template":
+    "Custom website vs template: a practical comparison",
   "/resources/professional-contractor-website":
     "What makes a professional contractor website",
   "/resources/common-contractor-website-mistakes":

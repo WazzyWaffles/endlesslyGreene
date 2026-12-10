@@ -34,7 +34,13 @@ export function Reveal({
 
 export function Chips() {
   const { canAnimate } = useMotionPreference();
-  const items = ["Website design", "Development", "Hosting", "Maintenance"];
+  const items = [
+    "Website design",
+    "Development",
+    "Redesign",
+    "Hosting",
+    "Maintenance",
+  ];
 
   return (
     <>
@@ -45,7 +51,8 @@ export function Chips() {
         viewport={{ once: true }}
         transition={{ duration: canAnimate ? 0.7 : 0, ease }}
       >
-        Website design, development, hosting, and maintenance.
+        Website design, development, redesign, hosting, and maintenance for
+        contractors.
       </m.p>
       <m.ul
         className={styles.chips}

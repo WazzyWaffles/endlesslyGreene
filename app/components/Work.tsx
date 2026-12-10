@@ -467,7 +467,12 @@ export function Work({ displayClass }: { displayClass: string }) {
         <p className={styles.kicker}>Work</p>
         <h2 className={displayClass}>Selected work.</h2>
         <p className={styles.intro}>
-          Explore our approach to website design across the home-service industry.
+          Strong contractor websites show completed work clearly, keep services
+          easy to scan, and feel credible on a phone. The concepts below are
+          original EndlesslyGreene directions for roofing and related
+          home-service businesses—visual proof of how we approach layout, story,
+          and conversion paths. Explore a live miniature, then tell us what your
+          company needs to communicate.
         </p>
       </m.div>
       <div className={styles.cards}>

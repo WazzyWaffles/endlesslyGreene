@@ -1,3 +1,4 @@
+import { HOME_SERVICES } from "../../lib/home-content";
 import {
   absoluteUrl,
   SITE_CONTACT_EMAIL,
@@ -8,51 +9,25 @@ import {
 } from "../../lib/site";
 
 /**
- * Organization + WebSite JSON-LD using only verified, visitor-visible facts.
+ * Sitewide Organization + WebSite + Service graph.
+ * Homepage WebPage / FAQPage live only on `/` via HomeJsonLd.
  * No fabricated address, ratings, awards, or client relationships.
  */
 export function JsonLd() {
   const logoUrl = absoluteUrl(SITE_LOGO_PATH);
 
-  // Names and descriptions match the homepage Services section verbatim.
-  const services = [
-    {
-      "@type": "Service",
-      "@id": `${SITE_URL}/#service-website-design`,
-      name: "Website design",
-      description:
-        "Custom designs that reflect your business, your brand, and the quality of your work.",
-      provider: { "@id": `${SITE_URL}/#organization` },
-      audience: {
-        "@type": "Audience",
-        audienceType: "Contractors and home-service businesses",
-      },
+  const services = HOME_SERVICES.map((service) => ({
+    "@type": "Service" as const,
+    "@id": `${SITE_URL}/#service-${service.id}`,
+    name: service.name,
+    description: service.description,
+    url: absoluteUrl(service.path),
+    provider: { "@id": `${SITE_URL}/#organization` },
+    audience: {
+      "@type": "Audience" as const,
+      audienceType: "Contractors and home-service businesses",
     },
-    {
-      "@type": "Service",
-      "@id": `${SITE_URL}/#service-website-development`,
-      name: "Website development",
-      description:
-        "Fast, responsive websites built to perform across every device.",
-      provider: { "@id": `${SITE_URL}/#organization` },
-      audience: {
-        "@type": "Audience",
-        audienceType: "Contractors and home-service businesses",
-      },
-    },
-    {
-      "@type": "Service",
-      "@id": `${SITE_URL}/#service-hosting-maintenance`,
-      name: "Hosting & maintenance",
-      description:
-        "Reliable hosting, ongoing updates, and technical support to keep your website running smoothly.",
-      provider: { "@id": `${SITE_URL}/#organization` },
-      audience: {
-        "@type": "Audience",
-        audienceType: "Contractors and home-service businesses",
-      },
-    },
-  ];
+  }));
 
   const organization = {
     "@type": "Organization",
@@ -74,8 +49,10 @@ export function JsonLd() {
     // Verified social entry from the previous live site audit (BRAND_AUDIT.md).
     sameAs: ["https://linktr.ee/endlesslygreene"],
     knowsAbout: [
-      "Website design for contractors",
+      "Contractor website design",
+      "Custom website design for contractors",
       "Website development for home-service businesses",
+      "Website redesign services",
       "Website hosting and maintenance",
     ],
     makesOffer: services.map((service) => ({
@@ -96,24 +73,9 @@ export function JsonLd() {
     },
   };
 
-  const webpage = {
-    "@type": "WebPage",
-    "@id": `${SITE_URL}/#webpage`,
-    url: absoluteUrl("/"),
-    name: SITE_NAME,
-    description: SITE_DESCRIPTION,
-    isPartOf: { "@id": `${SITE_URL}/#website` },
-    about: { "@id": `${SITE_URL}/#organization` },
-    primaryImageOfPage: {
-      "@type": "ImageObject",
-      url: logoUrl,
-    },
-    inLanguage: "en-US",
-  };
-
   const graph = {
     "@context": "https://schema.org",
-    "@graph": [organization, website, webpage, ...services],
+    "@graph": [organization, website, ...services],
   };
 
   return (

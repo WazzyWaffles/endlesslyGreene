@@ -13,7 +13,7 @@ export function FooterLegal() {
   return (
     <nav className={styles.footerLinks} aria-label="Site">
       <Link href="/services/contractor-web-design">Services</Link>
-      <Link href="/industries/plumbing">Industries</Link>
+      <Link href="/industries/roofing">Industries</Link>
       <Link href="/resources">Resources</Link>
       <Link href="/work/atelier">Work</Link>
       <Link href="/privacy">Privacy</Link>

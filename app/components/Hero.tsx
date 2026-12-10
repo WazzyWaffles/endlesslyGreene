@@ -295,16 +295,18 @@ export function Hero({ displayClass }: { displayClass: string }) {
             className={displayClass}
             {...enter({ delay: 0.28, y: 14, duration: 1, split: true })}
           >
-            Your business.
+            Premium Website Design
             <br />
-            Better represented.
+            for Contractors
           </m.h1>
           <m.p
             className={styles.lede}
             {...enter({ delay: 0.4, y: 12, duration: 0.95, split: true })}
           >
-            We design, develop, and manage professional websites exclusively for
-            contractors and home-service businesses.
+            EndlesslyGreene specializes in contractor website design for
+            established home-service businesses—custom sites that present your
+            services, projects, and credibility, then stay dependable after
+            launch.
           </m.p>
           <m.div
             className={styles.ctaGroup}
